@@ -241,5 +241,7 @@
   "hunt_label": "Chasse à l'image",
   "mc_label": "Choisis la bonne réponse",
   "completion_finished": "a terminé",
-  "howto_video": "Voir le tutoriel vidéo complet (2 min)"
+  "howto_video": "Voir le tutoriel vidéo complet (2 min)",
+  "hub_skip_confirm_text": "Vous ne gagnez pas de points pour cette étape et l'étape suivante se débloque tout de suite.",
+  "hub_skip_star_number": "★ Le nombre secret de cette étape est {{number}}. Notez-le, vous en aurez besoin à la fin !"
 }

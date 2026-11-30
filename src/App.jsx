@@ -374,6 +374,7 @@ export default function App() {
             onOpenMission={handleOpenMission}
             onBackToSelect={handleBackToTourSelect}
             onResetTour={handleResetActiveTour}
+            onSkipMission={handleSkipMission}
           />
         )}
 

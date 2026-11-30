@@ -241,5 +241,7 @@
   "hunt_label": "Bildersuche",
   "mc_label": "Wähle die richtige Antwort",
   "completion_finished": "hat abgeschlossen:",
-  "howto_video": "Ganzes Video-Tutorial ansehen (2 Min.)"
+  "howto_video": "Ganzes Video-Tutorial ansehen (2 Min.)",
+  "hub_skip_confirm_text": "Für diesen Stopp gibt es keine Punkte, und der nächste Stopp wird sofort freigeschaltet.",
+  "hub_skip_star_number": "★ Die geheime Zahl dieses Stopps ist {{number}}. Schreib sie auf, du brauchst sie am Schluss!"
 }

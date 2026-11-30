@@ -241,5 +241,7 @@
   "hunt_label": "Image Hunt",
   "mc_label": "Choose the answer",
   "completion_finished": "finished",
-  "howto_video": "Watch the full video tutorial (2 min)"
+  "howto_video": "Watch the full video tutorial (2 min)",
+  "hub_skip_confirm_text": "You won't get points for this stop and the next stop unlocks right away.",
+  "hub_skip_star_number": "★ The secret number of this stop is {{number}}. Write it down, you need it at the end!"
 }

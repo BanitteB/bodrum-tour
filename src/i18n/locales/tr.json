@@ -241,5 +241,7 @@
   "hunt_label": "Resim Avı",
   "mc_label": "Doğru cevabı seç",
   "completion_finished": "tamamladı:",
-  "howto_video": "Video eğitimin tamamını izle (2 dk)"
+  "howto_video": "Video eğitimin tamamını izle (2 dk)",
+  "hub_skip_confirm_text": "Bu durak için puan alamazsınız ve bir sonraki durak hemen açılır.",
+  "hub_skip_star_number": "★ Bu durağın gizli sayısı {{number}}. Not alın, sonunda ihtiyacınız olacak!"
 }

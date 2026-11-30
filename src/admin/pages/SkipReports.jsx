@@ -8,6 +8,7 @@ const REASON_LABEL = {
   closed: '🔒 Closed',
   notfound: '❓ Not found',
   other: '💬 Other',
+  too_far: '🚶 Too far (skipped from overview)',
 }
 
 export default function SkipReports() {

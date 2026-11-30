@@ -205,9 +205,10 @@ function MissionCard({ mission, progress, index, onOpen, distance, gpsActive, is
   )
 }
 
-export default function MissionHubScreen({ tour, tourProgress, teamName, onOpenMission, onBackToSelect, onResetTour }) {
+export default function MissionHubScreen({ tour, tourProgress, teamName, onOpenMission, onBackToSelect, onResetTour, onSkipMission }) {
   const { t, i18n } = useTranslation()
   const [showReset, setShowReset] = useState(false)
+  const [skipStop, setSkipStop] = useState(null) // mission the player wants to skip from the hub
   const [fullscreen, setFullscreen] = useState(false)
   const [blockedHint, setBlockedHint] = useState(null) // { id, message } — why a tapped stop can't start yet
   const [showRules, setShowRules] = useState(false)
@@ -588,6 +589,14 @@ export default function MissionHubScreen({ tour, tourProgress, teamName, onOpenM
                 )}
               </div>
             )}
+            {onSkipMission && tourProgress.missions[currentStop.id]?.status === 'unlocked' && (
+              <button
+                onClick={() => setSkipStop(currentStop)}
+                className="w-full mt-2 py-2 text-white/40 text-xs font-medium underline underline-offset-2 active:text-white/70"
+              >
+                {t('mission_skip')}
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -726,6 +735,48 @@ export default function MissionHubScreen({ tour, tourProgress, teamName, onOpenM
       )}
 
       {/* ── Reset confirmation ──────────────────────────────── */}
+      {skipStop && createPortal(
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center"
+          style={{ background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)' }}
+          onClick={() => setSkipStop(null)}
+        >
+          <div
+            className="w-full max-w-[430px] rounded-t-3xl p-6 pb-safe animate-slide-up"
+            style={{ background: '#0d2137', border: '1px solid rgba(255,255,255,0.1)' }}
+            onClick={e => e.stopPropagation()}
+          >
+            <h3 className="text-white font-bold text-lg mb-2">{t('mission_skip_confirm_title')}</h3>
+            <p className="text-white/50 text-sm mb-4">{t('hub_skip_confirm_text')}</p>
+            {/* A ★ stop feeds the final lock: hand over its number so the finale stays solvable */}
+            {skipStop.challenge?.type === 'code' && (skipStop.challenge?.instruction || '').includes('★') && skipStop.challenge?.code && (
+              <div className="rounded-xl p-3 mb-4" style={{ background: 'rgba(251,191,36,0.12)', border: '1px solid rgba(251,191,36,0.35)' }}>
+                <p className="text-amber-300 text-sm font-semibold">
+                  {t('hub_skip_star_number', { number: skipStop.challenge.code.split('|')[0] })}
+                </p>
+              </div>
+            )}
+            <div className="flex gap-3">
+              <button
+                onClick={() => setSkipStop(null)}
+                className="flex-1 py-3.5 rounded-xl font-semibold text-white"
+                style={{ background: 'rgba(255,255,255,0.08)' }}
+              >
+                {t('mission_skip_cancel')}
+              </button>
+              <button
+                onClick={() => { const id = skipStop.id; setSkipStop(null); onSkipMission(id, 'too_far', null) }}
+                className="flex-1 py-3.5 rounded-xl font-semibold text-white"
+                style={{ background: 'linear-gradient(135deg, #d97706, #b45309)' }}
+              >
+                {t('mission_skip_button')}
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+
       {showReset && createPortal(
         <div
           className="fixed inset-0 z-50 flex items-end justify-center"

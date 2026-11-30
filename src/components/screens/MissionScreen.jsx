@@ -179,6 +179,8 @@ export default function MissionScreen({
                 interactive={true}
                 accentColor={mission.accentColor}
                 singleMode={true}
+                userPosition={userPos}
+                extraFitPoints={userPos ? [[userPos.lat, userPos.lng]] : null}
               />
               <button
                 onClick={() => setShowFullMap(true)}
@@ -411,6 +413,8 @@ export default function MissionScreen({
               interactive={true}
               accentColor={mission.accentColor}
               singleMode={true}
+              userPosition={userPos}
+              extraFitPoints={userPos ? [[userPos.lat, userPos.lng]] : null}
             />
             <button
               onClick={() => setShowFullMap(false)}

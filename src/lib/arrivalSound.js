@@ -1,13 +1,68 @@
-// Short, pleasant arrival chime, synthesised with the Web Audio API (no asset
-// to load or cache). Only plays while the page is open.
+// Arrival chime (two soft bell-like notes, E5 → A5, ~0.9 s) plus a short
+// vibration on devices that support it (Android). Only works while the page
+// is open in the foreground.
 //
-// iOS Safari only lets audio play after a user gesture has "unlocked" an
-// AudioContext. Call unlockArrivalSound() from a tap handler (e.g. "Begin the
-// Journey"). As a fallback — the app resumes straight into the hub after a
-// reload, skipping the welcome screen — the very first tap anywhere on the page
-// also unlocks it.
+// Why an <audio> element and not just the Web Audio API:
+//  - iOS mutes Web Audio while the ring/silent switch is on, but plays media
+//    elements. So the chime is rendered once into a WAV and played through a
+//    reusable HTMLAudioElement; Web Audio is only a fallback.
+//  - Mobile browsers only allow sound after a user gesture. Every tap
+//    (not just the first) re-unlocks: the audio element is "primed" with a
+//    muted play/pause inside the gesture, and a suspended or iOS "interrupted"
+//    AudioContext is resumed. Long walks with the screen off often re-suspend
+//    audio, so a single unlock at the start is not enough.
 
+const NOTES = [
+  { freq: 659.25, start: 0 },
+  { freq: 880.0, start: 0.18 },
+]
+const DURATION = 0.95 // seconds
+const SAMPLE_RATE = 22050
+
+let audioEl = null
+let audioPrimed = false
 let ctx = null
+
+// ── Render the chime into a WAV blob URL (once) ───────────────────────────────
+function buildChimeUrl() {
+  const n = Math.floor(SAMPLE_RATE * DURATION)
+  const samples = new Float32Array(n)
+  for (const { freq, start } of NOTES) {
+    const s0 = Math.floor(start * SAMPLE_RATE)
+    for (let i = s0; i < n; i++) {
+      const t = (i - s0) / SAMPLE_RATE
+      if (t > 0.75) break
+      // fast attack, exponential-ish decay
+      const env = t < 0.015 ? t / 0.015 : Math.exp(-(t - 0.015) * 7)
+      const v = Math.sin(2 * Math.PI * freq * t) + 0.25 * Math.sin(2 * Math.PI * freq * 2 * t)
+      samples[i] += v * env * 0.3
+    }
+  }
+  const buffer = new ArrayBuffer(44 + n * 2)
+  const view = new DataView(buffer)
+  const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)) }
+  writeStr(0, 'RIFF'); view.setUint32(4, 36 + n * 2, true); writeStr(8, 'WAVE')
+  writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true)
+  view.setUint32(24, SAMPLE_RATE, true); view.setUint32(28, SAMPLE_RATE * 2, true)
+  view.setUint16(32, 2, true); view.setUint16(34, 16, true)
+  writeStr(36, 'data'); view.setUint32(40, n * 2, true)
+  for (let i = 0; i < n; i++) {
+    const v = Math.max(-1, Math.min(1, samples[i]))
+    view.setInt16(44 + i * 2, v * 0x7fff, true)
+  }
+  return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }))
+}
+
+function getAudioEl() {
+  if (audioEl) return audioEl
+  if (typeof window === 'undefined' || typeof Audio === 'undefined') return null
+  try {
+    audioEl = new Audio(buildChimeUrl())
+    audioEl.preload = 'auto'
+    audioEl.setAttribute('playsinline', '')
+  } catch { audioEl = null }
+  return audioEl
+}
 
 function getCtx() {
   if (ctx) return ctx
@@ -17,51 +72,58 @@ function getCtx() {
   return ctx
 }
 
+// Call from inside a tap/click handler. Safe to call many times.
 export function unlockArrivalSound() {
-  const c = getCtx()
-  if (!c) return
-  try {
-    if (c.state === 'suspended') c.resume()
-    // Play one silent sample inside the gesture — required on older iOS.
-    const buf = c.createBuffer(1, 1, 22050)
-    const src = c.createBufferSource()
-    src.buffer = buf
-    src.connect(c.destination)
-    src.start(0)
-  } catch { /* ignore */ }
-}
-
-// Global fallback: unlock on the first interaction anywhere.
-if (typeof window !== 'undefined') {
-  const once = () => {
-    unlockArrivalSound()
-    window.removeEventListener('pointerdown', once, true)
-    window.removeEventListener('touchend', once, true)
-    window.removeEventListener('click', once, true)
+  // 1) Prime the <audio> element with a muted play/pause inside the gesture.
+  const el = getAudioEl()
+  if (el && !audioPrimed) {
+    try {
+      el.muted = true
+      const p = el.play()
+      const done = () => { try { el.pause(); el.currentTime = 0 } catch { /* ignore */ } el.muted = false }
+      if (p && typeof p.then === 'function') {
+        p.then(() => { done(); audioPrimed = true }).catch(() => { el.muted = false })
+      } else { done(); audioPrimed = true }
+    } catch { el.muted = false }
   }
-  window.addEventListener('pointerdown', once, true)
-  window.addEventListener('touchend', once, true)
-  window.addEventListener('click', once, true)
+  // 2) Resume the Web Audio fallback (also covers iOS's "interrupted" state).
+  const c = getCtx()
+  if (c) {
+    try {
+      if (c.state !== 'running') c.resume()
+      const buf = c.createBuffer(1, 1, 22050)
+      const src = c.createBufferSource()
+      src.buffer = buf
+      src.connect(c.destination)
+      src.start(0)
+    } catch { /* ignore */ }
+  }
 }
 
-// Two soft bell-like notes (E5 → A5), ~0.9 s total.
-export function playArrivalSound() {
+// Re-unlock on every interaction (cheap; keeps audio alive after the screen
+// was off or the browser suspended it).
+if (typeof window !== 'undefined') {
+  const onGesture = () => unlockArrivalSound()
+  window.addEventListener('pointerdown', onGesture, true)
+  window.addEventListener('touchend', onGesture, true)
+  window.addEventListener('click', onGesture, true)
+  document.addEventListener('visibilitychange', () => {
+    // A hidden page loses its "primed" state on some browsers; prime again on next tap.
+    if (document.visibilityState === 'visible') audioPrimed = false
+  })
+}
+
+function playWithWebAudio() {
   const c = getCtx()
   if (!c) return
   try {
-    if (c.state === 'suspended') c.resume()
+    if (c.state !== 'running') c.resume()
     const now = c.currentTime + 0.02
-    const notes = [
-      { freq: 659.25, start: 0 },
-      { freq: 880.0,  start: 0.18 },
-    ]
     const master = c.createGain()
     master.gain.value = 0.35
     master.connect(c.destination)
-
-    for (const { freq, start } of notes) {
+    for (const { freq, start } of NOTES) {
       const t0 = now + start
-      // Fundamental + a quiet octave overtone for a bell-ish timbre
       for (const [mult, level] of [[1, 1], [2, 0.25]]) {
         const osc = c.createOscillator()
         const g = c.createGain()
@@ -76,5 +138,22 @@ export function playArrivalSound() {
         osc.stop(t0 + 0.75)
       }
     }
-  } catch { /* ignore — sound is a nice-to-have */ }
+  } catch { /* ignore */ }
+}
+
+export function playArrivalSound() {
+  // Vibrate where supported (Android; iOS Safari has no vibration API).
+  try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]) } catch { /* ignore */ }
+
+  const el = getAudioEl()
+  if (el) {
+    try {
+      el.muted = false
+      el.currentTime = 0
+      const p = el.play()
+      if (p && typeof p.catch === 'function') p.catch(() => playWithWebAudio())
+      return
+    } catch { /* fall through */ }
+  }
+  playWithWebAudio()
 }

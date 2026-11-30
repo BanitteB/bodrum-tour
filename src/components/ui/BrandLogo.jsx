@@ -29,8 +29,8 @@ export default function BrandLogo({ size = 180, className = '' }) {
         {stripes.map(y => <rect key={y} x="40" y={y} width="120" height="5.5" fill="#3a6fb5" />)}
       </g>
 
-      {/* Needle: orange north, navy south, white pivot */}
-      <polygon points="100,46 89,100 111,100" fill="#e2703f" stroke="#14284a" strokeWidth="1.5" strokeLinejoin="round" />
+      {/* Needle: light-blue north, navy south, white pivot */}
+      <polygon points="100,46 89,100 111,100" fill="#38bdf8" stroke="#14284a" strokeWidth="1.5" strokeLinejoin="round" />
       <polygon points="89,100 111,100 100,150" fill="#14284a" />
       <circle cx="100" cy="100" r="4.5" fill="#fff" />
     </svg>

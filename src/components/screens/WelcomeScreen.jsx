@@ -9,7 +9,7 @@ import { unlockArrivalSound } from '../../lib/arrivalSound'
 import { CITIES, DEFAULT_CITY } from '../../lib/cities'
 
 const NAVY = '#14284a'
-const ORANGE = '#e2703f'
+const ACCENT = '#2f6fd6'
 const CREAM = '#f3ede4'
 
 export default function WelcomeScreen({ onStart, tours = [], initialName = '', initialCity = DEFAULT_CITY }) {
@@ -83,13 +83,13 @@ export default function WelcomeScreen({ onStart, tours = [], initialName = '', i
                   onClick={() => setCity(c.id)}
                   className="relative text-left rounded-2xl p-4 bg-white transition-all active:scale-95 disabled:active:scale-100"
                   style={{
-                    border: `2px solid ${active ? ORANGE : 'transparent'}`,
-                    boxShadow: active ? `0 6px 20px ${ORANGE}33` : '0 2px 8px rgba(20,40,74,0.08)',
+                    border: `2px solid ${active ? ACCENT : 'transparent'}`,
+                    boxShadow: active ? `0 6px 20px ${ACCENT}33` : '0 2px 8px rgba(20,40,74,0.08)',
                     opacity: available ? 1 : 0.55,
                   }}>
                   {active && (
                     <span className="absolute top-3 right-3 w-5 h-5 rounded-full flex items-center justify-center"
-                      style={{ background: ORANGE }}>
+                      style={{ background: ACCENT }}>
                       <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
                     </span>
                   )}
@@ -129,7 +129,7 @@ export default function WelcomeScreen({ onStart, tours = [], initialName = '', i
 
           <button type="submit"
             className="w-full mt-4 py-4 rounded-xl font-bold text-white text-base tracking-wide flex items-center justify-center gap-2 active:scale-95 transition-transform"
-            style={{ background: ORANGE, boxShadow: `0 6px 20px ${ORANGE}55` }}>
+            style={{ background: ACCENT, boxShadow: `0 6px 20px ${ACCENT}55` }}>
             {t('welcome_form_submit')}
             <ChevronRight className="w-5 h-5" />
           </button>

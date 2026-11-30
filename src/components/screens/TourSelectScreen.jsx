@@ -399,9 +399,9 @@ export default function TourSelectScreen({ teamName, tours, allProgress, purchas
           {onChangeCity && (
             <button onClick={onChangeCity}
               className="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-xl active:scale-95 transition-transform"
-              style={{ background: 'rgba(226,112,63,0.15)', border: '1px solid rgba(226,112,63,0.45)' }}>
-              <MapPin className="w-3.5 h-3.5" style={{ color: '#e2703f' }} />
-              <span className="text-xs font-semibold" style={{ color: '#f0a07c' }}>{t('tour_select_change_city')}</span>
+              style={{ background: 'rgba(56,189,248,0.15)', border: '1px solid rgba(56,189,248,0.45)' }}>
+              <MapPin className="w-3.5 h-3.5" style={{ color: '#38bdf8' }} />
+              <span className="text-xs font-semibold" style={{ color: '#bae6fd' }}>{t('tour_select_change_city')}</span>
             </button>
           )}
         </div>

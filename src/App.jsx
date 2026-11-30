@@ -11,6 +11,7 @@ import CompletionScreen from './components/screens/CompletionScreen'
 import SuccessOverlay from './components/ui/SuccessOverlay'
 import UpdateBanner from './components/ui/UpdateBanner'
 import { getDeviceId } from './lib/deviceId'
+import { DEFAULT_CITY } from './lib/cities'
 
 function buildDefaultMissions(tour) {
   // Free-roam tours unlock every stop at once; sequential tours unlock only the first.
@@ -44,6 +45,7 @@ async function initSupabaseTour(tourId, teamName, purchaseId) {
 
 export default function App() {
   const [teamName, setTeamName] = useLocalStorage('bodrum-name-v2', '')
+  const [city, setCity] = useLocalStorage('bodrum-city-v2', DEFAULT_CITY)
   const [allProgress, setAllProgress] = useLocalStorage('bodrum-progress-v2', {})
   const [selectedTourId, setSelectedTourId] = useLocalStorage('bodrum-selected-tour-v2', null)
   const [purchases, setPurchases] = useLocalStorage('bodrum-purchases-v2', {})
@@ -121,18 +123,20 @@ export default function App() {
   const activeTour = selectedTourId ? (tours.find(t => t.id === selectedTourId) ?? null) : null
   const activeTourProgress = selectedTourId ? allProgress[selectedTourId] ?? null : null
 
-  const welcomeStats = useMemo(() => ({
-    tours: tours.length,
-    stops: tours.reduce((s, t) => s + t.stops, 0),
-    points: tours.reduce((s, t) => s + t.totalPossibleScore, 0),
-  }), [tours])
+  const cityTours = useMemo(
+    () => tours.filter(t => (t.city || DEFAULT_CITY) === city),
+    [tours, city],
+  )
 
   // ── Handlers ────────────────────────────────────────────────────────────────
 
-  const handleStartTeam = useCallback((name) => {
+  const handleStartTeam = useCallback((name, pickedCity) => {
     setTeamName(name)
+    if (pickedCity) setCity(pickedCity)
     setScreen(isPreviewMode.current ? 'hub' : 'tourSelect')
-  }, [setTeamName])
+  }, [setTeamName, setCity])
+
+  const handleChangeCity = useCallback(() => setScreen('welcome'), [])
 
   const handleSelectTour = useCallback((tourId) => {
     const tour = tours.find(t => t.id === tourId)
@@ -348,13 +352,15 @@ export default function App() {
       <div className="relative w-full max-w-[430px] min-h-screen overflow-hidden bg-aegean-950">
 
         {screen === 'welcome' && (
-          <WelcomeScreen onStart={handleStartTeam} stats={welcomeStats} />
+          <WelcomeScreen onStart={handleStartTeam} tours={tours} initialName={teamName} initialCity={city} />
         )}
 
         {screen === 'tourSelect' && (
           <TourSelectScreen
             teamName={teamName}
-            tours={tours}
+            tours={cityTours}
+            city={city}
+            onChangeCity={handleChangeCity}
             allProgress={allProgress}
             purchases={purchases}
             onSelectTour={handleSelectTour}

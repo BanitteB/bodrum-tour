@@ -131,7 +131,7 @@
   "mission_skip_button": "Stopp überspringen",
   "mission_fullscreen_nav": "Fußgänger-Navigation starten",
   "tour_select_welcome": "Willkommen zurück",
-  "tour_select_tagline": "Wähle dein Bodrum-Abenteuer",
+  "tour_select_tagline": "Wähle dein {{city}}-Abenteuer",
   "tour_select_change_name": "Ändern",
   "tour_select_duration_all": "Alle Längen",
   "tour_select_duration_quick": "Unter 1,5 Std.",
@@ -243,5 +243,13 @@
   "completion_finished": "hat abgeschlossen:",
   "howto_video": "Ganzes Video-Tutorial ansehen (2 Min.)",
   "hub_skip_confirm_text": "Für diesen Stopp gibt es keine Punkte, und der nächste Stopp wird sofort freigeschaltet.",
-  "hub_skip_star_number": "★ Die geheime Zahl dieses Stopps ist {{number}}. Schreib sie auf, du brauchst sie am Schluss!"
+  "hub_skip_star_number": "★ Die geheime Zahl dieses Stopps ist {{number}}. Schreib sie auf, du brauchst sie am Schluss!",
+  "home_slogan": "Jede Stadt hat Geheimnisse. Finde sie.",
+  "home_choose_city": "Wähle deine Stadt",
+  "home_coming_soon": "Bald verfügbar",
+  "home_tours_count_one": "{{count}} Tour",
+  "home_tours_count_other": "{{count}} Touren",
+  "city_country_tr": "Türkei",
+  "city_country_ch": "Schweiz",
+  "tour_select_change_city": "Stadt wechseln"
 }

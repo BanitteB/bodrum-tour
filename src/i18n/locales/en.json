@@ -131,7 +131,7 @@
   "mission_skip_button": "Skip Stop",
   "mission_fullscreen_nav": "Start Walking Navigation",
   "tour_select_welcome": "Welcome back",
-  "tour_select_tagline": "Choose your Bodrum adventure",
+  "tour_select_tagline": "Choose your {{city}} adventure",
   "tour_select_change_name": "Change",
   "tour_select_duration_all": "All lengths",
   "tour_select_duration_quick": "Under 1.5h",
@@ -243,5 +243,13 @@
   "completion_finished": "finished",
   "howto_video": "Watch the full video tutorial (2 min)",
   "hub_skip_confirm_text": "You won't get points for this stop and the next stop unlocks right away.",
-  "hub_skip_star_number": "★ The secret number of this stop is {{number}}. Write it down, you need it at the end!"
+  "hub_skip_star_number": "★ The secret number of this stop is {{number}}. Write it down, you need it at the end!",
+  "home_slogan": "Every city has secrets. Go find them.",
+  "home_choose_city": "Choose your city",
+  "home_coming_soon": "Coming soon",
+  "home_tours_count_one": "{{count}} tour",
+  "home_tours_count_other": "{{count}} tours",
+  "city_country_tr": "Turkey",
+  "city_country_ch": "Switzerland",
+  "tour_select_change_city": "Change city"
 }

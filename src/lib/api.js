@@ -69,6 +69,7 @@ export function transformTour(raw, lang = 'en') {
     difficulty: (raw.difficulty || 'moderate').toLowerCase(),
     tourType: raw.tour_type === 'free_roam' ? 'free_roam' : 'sequential',
     tags: raw.tags || [],
+    city: raw.city || 'bodrum',
     price: Number(raw.price || 0),
     kidFriendly: raw.kid_friendly || false,
     bypassGps: raw.bypass_gps || false,

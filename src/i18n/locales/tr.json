@@ -131,7 +131,7 @@
   "mission_skip_button": "Durağı Atla",
   "mission_fullscreen_nav": "Yürüyüş Navigasyonunu Başlat",
   "tour_select_welcome": "Tekrar hoş geldiniz",
-  "tour_select_tagline": "Bodrum maceranızı seçin",
+  "tour_select_tagline": "{{city}} maceranızı seçin",
   "tour_select_change_name": "Değiştir",
   "tour_select_duration_all": "Tüm süreler",
   "tour_select_duration_quick": "1.5 saatten az",
@@ -243,5 +243,13 @@
   "completion_finished": "tamamladı:",
   "howto_video": "Video eğitimin tamamını izle (2 dk)",
   "hub_skip_confirm_text": "Bu durak için puan alamazsınız ve bir sonraki durak hemen açılır.",
-  "hub_skip_star_number": "★ Bu durağın gizli sayısı {{number}}. Not alın, sonunda ihtiyacınız olacak!"
+  "hub_skip_star_number": "★ Bu durağın gizli sayısı {{number}}. Not alın, sonunda ihtiyacınız olacak!",
+  "home_slogan": "Her şehrin sırları var. Git ve bul.",
+  "home_choose_city": "Şehrini seç",
+  "home_coming_soon": "Çok yakında",
+  "home_tours_count_one": "{{count}} tur",
+  "home_tours_count_other": "{{count}} tur",
+  "city_country_tr": "Türkiye",
+  "city_country_ch": "İsviçre",
+  "tour_select_change_city": "Şehri değiştir"
 }

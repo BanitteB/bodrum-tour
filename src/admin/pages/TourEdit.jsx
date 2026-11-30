@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { adminFetchTours, adminUpsertTour, uploadTourCover, deleteStopPhoto } from '../../lib/api'
+import { CITIES } from '../../lib/cities'
 import { Save, ArrowLeft, Loader2, Copy, Check, MapPin, Upload, Trash2, ChevronDown } from 'lucide-react'
 
 const ALL_TAGS = [
@@ -106,6 +107,7 @@ const EMPTY = {
   tour_type: 'sequential',
   price: 0, max_score: 0,
   gradient_from: '#1e3a8a', gradient_to: '#0e7490', accent_color: '#38bdf8',
+  city: 'bodrum',
   tags: [], kid_friendly: false, published: true, bypass_gps: false,
   cover_image_url: '', show_cover_image: false,
   translations: {},
@@ -359,6 +361,12 @@ export default function TourEdit() {
               })}
             </div>
           </div>
+
+          <Field label="City" hint="Players pick a city on the home screen and only see that city's tours.">
+            <select value={form.city || 'bodrum'} onChange={e => set('city', e.target.value)} className={inputCls}>
+              {CITIES.map(c => <option key={c.id} value={c.id}>{c.flag} {c.name}</option>)}
+            </select>
+          </Field>
 
           <div>
             <label className="block text-sm font-medium text-gray-300 mb-2">Tags</label>

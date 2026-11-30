@@ -131,7 +131,7 @@
   "mission_skip_button": "Passer l'étape",
   "mission_fullscreen_nav": "Démarrer la navigation à pied",
   "tour_select_welcome": "Bon retour",
-  "tour_select_tagline": "Choisissez votre aventure à Bodrum",
+  "tour_select_tagline": "Choisissez votre aventure à {{city}}",
   "tour_select_change_name": "Modifier",
   "tour_select_duration_all": "Toutes les durées",
   "tour_select_duration_quick": "Moins de 1h30",
@@ -243,5 +243,13 @@
   "completion_finished": "a terminé",
   "howto_video": "Voir le tutoriel vidéo complet (2 min)",
   "hub_skip_confirm_text": "Vous ne gagnez pas de points pour cette étape et l'étape suivante se débloque tout de suite.",
-  "hub_skip_star_number": "★ Le nombre secret de cette étape est {{number}}. Notez-le, vous en aurez besoin à la fin !"
+  "hub_skip_star_number": "★ Le nombre secret de cette étape est {{number}}. Notez-le, vous en aurez besoin à la fin !",
+  "home_slogan": "Chaque ville a ses secrets. À toi de les trouver.",
+  "home_choose_city": "Choisis ta ville",
+  "home_coming_soon": "Bientôt disponible",
+  "home_tours_count_one": "{{count}} parcours",
+  "home_tours_count_other": "{{count}} parcours",
+  "city_country_tr": "Turquie",
+  "city_country_ch": "Suisse",
+  "tour_select_change_city": "Changer de ville"
 }

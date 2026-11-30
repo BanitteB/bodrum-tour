@@ -5,6 +5,7 @@ import MapView from '../ui/MapView'
 import PurchaseModal from '../ui/PurchaseModal'
 import RewardsModal from '../ui/RewardsModal'
 import LanguageSelector from '../ui/LanguageSelector'
+import { cityName } from '../../lib/cities'
 
 // ── Constants (ids + emoji only — labels resolved via t() inside component) ───
 
@@ -302,7 +303,7 @@ function TourCard({ tour, progress, isPurchased, onSelect, onBuy }) {
 
 // ── TourSelectScreen ──────────────────────────────────────────────────────────
 
-export default function TourSelectScreen({ teamName, tours, allProgress, purchases, onSelectTour, onPurchase, onChangeName, lifetimePoints = 0, redeemedRewards = [], onRedeem }) {
+export default function TourSelectScreen({ teamName, tours, allProgress, purchases, onSelectTour, onPurchase, onChangeName, city, onChangeCity, lifetimePoints = 0, redeemedRewards = [], onRedeem }) {
   const { t } = useTranslation()
 
   const DURATION_FILTERS = [
@@ -388,11 +389,21 @@ export default function TourSelectScreen({ teamName, tours, allProgress, purchas
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Compass className="w-4 h-4 text-cyan-400" />
-          <span className="text-white/70 text-sm">
-            {t('tour_select_tagline')}
-          </span>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <Compass className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+            <span className="text-white/70 text-sm truncate">
+              {t('tour_select_tagline', { city: cityName(city) })}
+            </span>
+          </div>
+          {onChangeCity && (
+            <button onClick={onChangeCity}
+              className="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-xl active:scale-95 transition-transform"
+              style={{ background: 'rgba(226,112,63,0.15)', border: '1px solid rgba(226,112,63,0.45)' }}>
+              <MapPin className="w-3.5 h-3.5" style={{ color: '#e2703f' }} />
+              <span className="text-xs font-semibold" style={{ color: '#f0a07c' }}>{t('tour_select_change_city')}</span>
+            </button>
+          )}
         </div>
       </div>
 

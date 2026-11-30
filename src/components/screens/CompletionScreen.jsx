@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Trophy, Star, Clock, RotateCcw, Gift, ArrowLeft } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import StickerAlbum from '../ui/StickerAlbum'
 import RewardsModal from '../ui/RewardsModal'
 import { fetchAppConfig } from '../../lib/api'
 
@@ -116,6 +117,12 @@ export default function CompletionScreen({ tour, tourProgress, teamName, lifetim
             </p>
           )}
         </div>
+
+        {tour.missions.some(m => m.sticker) && (
+          <div className="w-full mb-5 animate-scale-in">
+            <StickerAlbum missions={tour.missions} progress={tourProgress} accentColor={tour.accentColor} />
+          </div>
+        )}
 
         {/* Score card */}
         <div

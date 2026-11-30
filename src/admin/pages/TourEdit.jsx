@@ -108,6 +108,7 @@ const EMPTY = {
   price: 0, max_score: 0,
   gradient_from: '#1e3a8a', gradient_to: '#0e7490', accent_color: '#38bdf8',
   city: 'bodrum',
+  mascot_name: '',
   tags: [], kid_friendly: false, published: true, bypass_gps: false,
   cover_image_url: '', show_cover_image: false,
   translations: {},
@@ -361,6 +362,10 @@ export default function TourEdit() {
               })}
             </div>
           </div>
+
+          <Field label="Companion (optional)" hint="A name like 'Captain Kedi'. If set, a friendly cat tells the story of each stop in a speech bubble — great for kids tours.">
+            <input value={form.mascot_name || ''} onChange={e => set('mascot_name', e.target.value)} className={inputCls} placeholder="e.g. Captain Kedi" />
+          </Field>
 
           <Field label="City" hint="Players pick a city on the home screen and only see that city's tours.">
             <select value={form.city || 'bodrum'} onChange={e => set('city', e.target.value)} className={inputCls}>

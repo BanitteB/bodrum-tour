@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { adminFetchStops, adminUpsertStop, uploadStopPhoto, deleteStopPhoto, uploadStopAudio, deleteStopAudio } from '../../lib/api'
 import { Save, ArrowLeft, Loader2, Upload, Trash2, MapPin, ExternalLink, Music2 } from 'lucide-react'
 import MapView from '../../components/ui/MapView'
+import KidChallengeSettings, { KID_TYPES, KID_TYPE_VALUES } from '../components/KidChallengeSettings'
 
 const TRANSLATION_LANGS = [
   { code: 'de', label: '🇩🇪 DE' },
@@ -68,6 +69,8 @@ const EMPTY = {
   points: 100,
   audio_url: '',
   translations: {},
+  challenge_config: {},
+  sticker: '',
 }
 
 function parseMapsInput(raw) {
@@ -464,6 +467,9 @@ export default function StopEdit() {
               <option value="code">🔢  Code (numeric / alphanumeric)</option>
               <option value="multiple_choice">🎯  Multiple Choice / True–False</option>
               <option value="image_hunt">🔎  Image Hunt (find & name it)</option>
+              <optgroup label="Kids">
+                {KID_TYPES.map(k => <option key={k.value} value={k.value}>{k.label}</option>)}
+              </optgroup>
             </select>
           </Field>
           <Field label="Challenge Prompt" hint="The instruction shown to the user.">
@@ -486,7 +492,16 @@ export default function StopEdit() {
               Upload a close-up photo above — it becomes the visual clue players must find in the real world.
             </div>
           )}
-          {form.challenge_type !== 'photo' && (
+          {KID_TYPE_VALUES.includes(form.challenge_type) && (
+            <KidChallengeSettings
+              type={form.challenge_type}
+              cfg={form.challenge_config || {}}
+              setCfg={v => set('challenge_config', v)}
+              form={form}
+              set={set}
+            />
+          )}
+          {form.challenge_type !== 'photo' && !KID_TYPE_VALUES.includes(form.challenge_type) && (
             <Field
               label={form.challenge_type === 'multiple_choice' ? 'Correct Answer' : 'Answer'}
               hint={
@@ -512,6 +527,9 @@ export default function StopEdit() {
           )}
           <Field label="Hint" hint="Shown after 2 wrong attempts.">
             <input value={form.challenge_hint || ''} onChange={e => set('challenge_hint', e.target.value)} className={inputCls} placeholder="e.g. Think about what this site gave to the English language." />
+          </Field>
+          <Field label="Sticker (optional)" hint="One emoji players collect in their sticker album when they finish this stop, e.g. 🦁 🐙 ⚓">
+            <input value={form.sticker || ''} onChange={e => set('sticker', e.target.value.trim())} className={`${inputCls} text-2xl`} maxLength={8} placeholder="⚓" />
           </Field>
         </div>
 
@@ -560,6 +578,15 @@ export default function StopEdit() {
               { key: 'story', label: 'Story', placeholder: 'Translated story text…', multiline: true },
               { key: 'challenge_prompt', label: 'Challenge Prompt', placeholder: 'Translated challenge instruction…', multiline: true },
               { key: 'challenge_hint', label: 'Hint', placeholder: 'Translated hint…' },
+              ...(form.challenge_type === 'multiple_choice'
+                ? [
+                    { key: 'challenge_options', label: 'Answer Options (one per line)', placeholder: 'Wahr\nFalsch', multiline: true },
+                    { key: 'challenge_answer', label: 'Correct Answer (must match an option)', placeholder: 'Wahr' },
+                  ]
+                : []),
+              ...(['cipher_wheel', 'scramble'].includes(form.challenge_type)
+                ? [{ key: 'challenge_answer', label: 'Answer (word in this language)', placeholder: 'e.g. SCHWAMM' }]
+                : []),
             ]}
           />
         </div>

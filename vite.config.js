@@ -32,7 +32,7 @@ export default defineConfig({
         // Delete previous-build precaches on activation so stale code-split
         // chunks can't 404 after an update (the post-update blank screen).
         cleanupOutdatedCaches: true,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff2}'],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

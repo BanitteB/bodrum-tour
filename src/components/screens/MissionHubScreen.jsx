@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import StickerAlbum from '../ui/StickerAlbum'
 import {
   Star, Lock, CheckCircle2, ChevronRight, ChevronDown, ChevronUp, RotateCcw,
   Trophy, ArrowLeft, MapPin, Navigation2, Maximize2, X, SkipForward, HelpCircle,
@@ -441,6 +442,13 @@ export default function MissionHubScreen({ tour, tourProgress, teamName, onOpenM
             className="mt-2 text-amber-300 font-semibold text-xs underline underline-offset-2">
             {t('hub_gps_retry')}
           </button>
+        </div>
+      )}
+
+      {/* ── Sticker album (kid tours) ──── */}
+      {missions.some(m => m.sticker) && (
+        <div className="flex-shrink-0 mx-4 mt-3">
+          <StickerAlbum missions={missions} progress={tourProgress} accentColor={tour.accentColor} compact />
         </div>
       )}
 

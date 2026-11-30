@@ -15,6 +15,29 @@ import CodeChallenge from '../challenges/CodeChallenge'
 import MultipleChoiceChallenge from '../challenges/MultipleChoiceChallenge'
 import ImageHuntChallenge from '../challenges/ImageHuntChallenge'
 import MapView from '../ui/MapView'
+import MascotBubble from '../ui/Mascot'
+import TapImageChallenge from '../challenges/kid/TapImageChallenge'
+import HotColdChallenge from '../challenges/kid/HotColdChallenge'
+import CompassChallenge from '../challenges/kid/CompassChallenge'
+import PuzzleChallenge from '../challenges/kid/PuzzleChallenge'
+import CipherWheelChallenge from '../challenges/kid/CipherWheelChallenge'
+import CounterChallenge from '../challenges/kid/CounterChallenge'
+import ScrambleChallenge from '../challenges/kid/ScrambleChallenge'
+import ActionChallenge from '../challenges/kid/ActionChallenge'
+
+// Kid-friendly challenge types. All take the same props and call onComplete(penalty).
+const KID_CHALLENGES = {
+  tap_image: TapImageChallenge,
+  hot_cold: HotColdChallenge,
+  compass: CompassChallenge,
+  puzzle: PuzzleChallenge,
+  cipher_wheel: CipherWheelChallenge,
+  counter: CounterChallenge,
+  scramble: ScrambleChallenge,
+  action: ActionChallenge,
+}
+// Hot-or-cold makes players walk around the stop, so it unlocks within a wider radius.
+const WIDE_RADIUS_TYPES = { hot_cold: 150 }
 
 function AudioGuide({ audioUrl, accentColor }) {
   const audioRef = useRef(null)
@@ -96,7 +119,8 @@ export default function MissionScreen({
   // Show skip when GPS unavailable, no coords, within SKIP_RADIUS, or test mode on
   const canSkip = bypassGps || distToStop === null || distToStop <= SKIP_RADIUS
   // Allow completing only when GPS unavailable, no coords, within COMPLETE_RADIUS, or test mode on
-  const canComplete = bypassGps || distToStop === null || distToStop <= COMPLETE_RADIUS
+  const completeRadius = WIDE_RADIUS_TYPES[mission.challenge.type] ?? COMPLETE_RADIUS
+  const canComplete = bypassGps || distToStop === null || distToStop <= completeRadius
 
   function handleConfirmSkip() {
     onSkip(mission.id, skipReason, skipNote)
@@ -228,12 +252,16 @@ export default function MissionScreen({
               {mission.audioUrl && (
                 <AudioGuide audioUrl={mission.audioUrl} accentColor={mission.accentColor} />
               )}
-              <div
-                className="px-4 py-4 rounded-xl text-white/70 text-sm leading-relaxed"
-                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}
-              >
-                {mission.story}
-              </div>
+              {mission.mascot ? (
+                <MascotBubble name={mission.mascot} accentColor={mission.accentColor}>{mission.story}</MascotBubble>
+              ) : (
+                <div
+                  className="px-4 py-4 rounded-xl text-white/70 text-sm leading-relaxed whitespace-pre-line"
+                  style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}
+                >
+                  {mission.story}
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -307,6 +335,21 @@ export default function MissionScreen({
               onComplete={penalty => handleComplete(null, penalty)}
             />
           )}
+
+          {(isCompleted || canComplete) && KID_CHALLENGES[mission.challenge.type] && (() => {
+            const Kid = KID_CHALLENGES[mission.challenge.type]
+            return (
+              <Kid
+                key={mission.id}
+                challenge={mission.challenge}
+                isCompleted={isCompleted}
+                accentColor={mission.accentColor}
+                gradient={mission.gradient}
+                bypassGps={bypassGps}
+                onComplete={penalty => handleComplete(null, penalty)}
+              />
+            )
+          })()}
         </div>
 
         {/* Skip option — shown only when not completed and within 300 m of stop */}

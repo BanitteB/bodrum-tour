@@ -11,7 +11,14 @@ function emojiForTags(tags = []) {
   return '🗺️'
 }
 
-const STOP_EMOJI = { photo: '📸', riddle: '🔍', code: '🔢', multiple_choice: '🎯', image_hunt: '🔎' }
+const STOP_EMOJI = {
+  photo: '📸', riddle: '🔍', code: '🔢', multiple_choice: '🎯', image_hunt: '🔎',
+  tap_image: '👆', hot_cold: '🔥', compass: '🧭', puzzle: '🧩', cipher_wheel: '🔐',
+  counter: '🔢', scramble: '🔤', action: '🤸',
+}
+
+// Types whose challenge shows the stop photo itself, so the header keeps the map.
+const PHOTO_IN_CHALLENGE = ['image_hunt', 'tap_image', 'puzzle']
 
 function transformStop(stop, tour, lang = 'en') {
   const tx = stop.translations?.[lang] ?? {}
@@ -23,13 +30,41 @@ function transformStop(stop, tour, lang = 'en') {
   if (stop.challenge_type === 'riddle') challenge.answer = stop.challenge_answer || ''
   if (stop.challenge_type === 'code') challenge.code = stop.challenge_answer || ''
   if (stop.challenge_type === 'multiple_choice') {
-    challenge.answer = stop.challenge_answer || ''
-    challenge.options = (stop.challenge_options || '').split('\n').map(s => s.trim()).filter(Boolean)
+    // Options and answer can be translated together (both or neither), so they always match.
+    const txOpts = tx.challenge_options && tx.challenge_answer
+    challenge.answer = (txOpts ? tx.challenge_answer : stop.challenge_answer) || ''
+    challenge.options = ((txOpts ? tx.challenge_options : stop.challenge_options) || '').split('\n').map(s => s.trim()).filter(Boolean)
   }
   if (stop.challenge_type === 'image_hunt') {
     challenge.answer = stop.challenge_answer || ''
     challenge.huntImage = stop.photo_url || null
   }
+  // Kid-friendly types: settings live in challenge_config; answers can be overridden per language.
+  const cfg = stop.challenge_config || {}
+  const answer = tx.challenge_answer || stop.challenge_answer || ''
+  if (['tap_image', 'puzzle'].includes(stop.challenge_type)) challenge.image = stop.photo_url || null
+  if (stop.challenge_type === 'tap_image') challenge.target = { x: Number(cfg.x ?? 50), y: Number(cfg.y ?? 50), r: Number(cfg.r ?? 12) }
+  if (stop.challenge_type === 'puzzle') challenge.size = Number(cfg.size || 3)
+  if (stop.challenge_type === 'hot_cold') {
+    challenge.target = cfg.lat && cfg.lng ? { lat: Number(cfg.lat), lng: Number(cfg.lng) } : null
+    challenge.radius = Number(cfg.radius || 10)
+  }
+  if (stop.challenge_type === 'compass') {
+    challenge.target = cfg.lat && cfg.lng ? { lat: Number(cfg.lat), lng: Number(cfg.lng) } : null
+    challenge.bearing = cfg.bearing != null && cfg.bearing !== '' ? Number(cfg.bearing) : null
+    challenge.tolerance = Number(cfg.tolerance || 25)
+    challenge.from = stop.lat && stop.lng ? { lat: Number(stop.lat), lng: Number(stop.lng) } : null
+  }
+  if (stop.challenge_type === 'cipher_wheel') {
+    challenge.answer = answer
+    challenge.shift = Number(cfg.shift || 3)
+  }
+  if (stop.challenge_type === 'counter') {
+    challenge.answer = answer
+    challenge.max = Number(cfg.max || 99)
+  }
+  if (stop.challenge_type === 'scramble') challenge.answer = answer
+  if (stop.challenge_type === 'action') challenge.seconds = Number(cfg.seconds || 0)
 
   return {
     id: stop.order_index,
@@ -45,7 +80,9 @@ function transformStop(stop, tour, lang = 'en') {
     photoUrl: stop.photo_url || null,
     audioUrl: stop.audio_url || null,
     // for image_hunt the challenge component always shows the photo — keep map visible in the header
-    showPhoto: stop.challenge_type === 'image_hunt' ? false : !!stop.show_photo,
+    showPhoto: PHOTO_IN_CHALLENGE.includes(stop.challenge_type) ? false : !!stop.show_photo,
+    sticker: stop.sticker || null,
+    mascot: tour.mascot_name || null,
     challenge,
   }
 }
@@ -70,6 +107,7 @@ export function transformTour(raw, lang = 'en') {
     tourType: raw.tour_type === 'free_roam' ? 'free_roam' : 'sequential',
     tags: raw.tags || [],
     city: raw.city || 'bodrum',
+    mascot: raw.mascot_name || null,
     price: Number(raw.price || 0),
     kidFriendly: raw.kid_friendly || false,
     bypassGps: raw.bypass_gps || false,

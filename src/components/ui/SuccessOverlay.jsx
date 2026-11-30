@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { CheckCircle2, Star, ChevronRight, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { MascotFace } from './Mascot'
 
 export default function SuccessOverlay({ mission, nextMission, isFinal = false, score, totalScore, onDismiss }) {
   const { t } = useTranslation()
@@ -63,6 +64,23 @@ export default function SuccessOverlay({ mission, nextMission, isFinal = false, 
             </div>
             <h2 className="font-display text-white text-2xl font-bold">{mission.title}</h2>
           </div>
+
+          {mission.sticker && (
+            <div className="flex flex-col items-center mb-4 animate-scale-in" style={{ animationDelay: '0.3s' }}>
+              <div className="w-24 h-24 rounded-3xl flex items-center justify-center text-6xl animate-bounce-soft"
+                style={{ background: 'rgba(255,255,255,0.1)', border: '2px solid rgba(251,191,36,0.5)', boxShadow: '0 0 30px rgba(251,191,36,0.35)' }}>
+                {mission.sticker}
+              </div>
+              <div className="mt-2 text-amber-300 text-sm font-black tracking-wide">{t('kid_sticker_new')}</div>
+            </div>
+          )}
+
+          {mission.mascot && (
+            <div className="flex items-center gap-3 mb-4 px-3 py-2.5 rounded-2xl" style={{ background: '#fff8ef' }}>
+              <MascotFace size={44} />
+              <p className="text-slate-800 text-sm font-semibold leading-snug">{t('kid_mascot_cheer', { name: mission.mascot })}</p>
+            </div>
+          )}
 
           {/* Score earned */}
           <div

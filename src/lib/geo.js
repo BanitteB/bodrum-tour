@@ -12,3 +12,18 @@ export function formatDistance(meters) {
   if (meters < 1000) return `${Math.round(meters)}m`
   return `${(meters / 1000).toFixed(1)}km`
 }
+
+// Compass bearing from point 1 to point 2 (0 = North, clockwise), in degrees.
+export function getBearing(lat1, lng1, lat2, lng2) {
+  const φ1 = lat1 * Math.PI / 180
+  const φ2 = lat2 * Math.PI / 180
+  const Δλ = (lng2 - lng1) * Math.PI / 180
+  const y = Math.sin(Δλ) * Math.cos(φ2)
+  const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ)
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360
+}
+
+// Signed smallest difference a − b in degrees, in (−180, 180].
+export function angleDiff(a, b) {
+  return ((a - b + 540) % 360) - 180
+}

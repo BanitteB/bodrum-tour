@@ -5,19 +5,34 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 //
 // - iOS exposes a true compass heading via `event.webkitCompassHeading` and
 //   requires an explicit permission grant from a user gesture (requestHeading).
-// - Android / desktop fire `deviceorientationabsolute` (or `deviceorientation`)
-//   with `alpha`, which is counter-clockwise, so heading = 360 - alpha. No
+// - Android fires `deviceorientationabsolute` with a north-based `alpha`
+//   (counter-clockwise, so heading = 360 - alpha). Plain `deviceorientation`
+//   alpha is NOT north-based there and is ignored. No
 //   permission prompt there — we attach the listener on mount.
 export function useDeviceHeading() {
   const [heading, setHeading] = useState(null)
   const attached = useRef(false)
+
+  // Android fires both events: 'deviceorientationabsolute' (alpha relative to
+  // north) and 'deviceorientation' (alpha relative to wherever the phone pointed
+  // when the page loaded). Mixing them made the compass jump and point wrong, so
+  // once an absolute reading has arrived the relative stream is ignored.
+  const gotAbsolute = useRef(false)
 
   const handle = useCallback((e) => {
     let h = null
     if (typeof e.webkitCompassHeading === 'number' && !Number.isNaN(e.webkitCompassHeading)) {
       h = e.webkitCompassHeading // iOS: already 0=N, clockwise
     } else if (typeof e.alpha === 'number' && e.alpha != null) {
+      const isAbsolute = e.type === 'deviceorientationabsolute' || e.absolute === true
+      if (isAbsolute) gotAbsolute.current = true
+      else if (gotAbsolute.current) return // relative reading: not north-based, skip
+      else return // no absolute reading yet: a relative alpha would point the wrong way
       h = 360 - e.alpha
+      // alpha is relative to the device's natural (portrait) orientation
+      const so = (typeof screen !== 'undefined' && screen.orientation && typeof screen.orientation.angle === 'number')
+        ? screen.orientation.angle : (typeof window.orientation === 'number' ? window.orientation : 0)
+      h = (h + so + 360) % 360
     }
     if (h == null || Number.isNaN(h)) return
     // Quantise to 2° to limit re-renders from the high-frequency sensor stream.

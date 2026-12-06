@@ -325,5 +325,10 @@
   "kid_sequence_wrong": "Nicht die richtige Reihenfolge – nochmal!",
   "kid_sequence_done": "Richtige Reihenfolge!",
   "kid_sequence_left": "links",
-  "kid_sequence_right": "rechts"
+  "kid_sequence_right": "rechts",
+  "kid_label_lock": "Zahlenschloss",
+  "kid_lock_help": "Dreht die Rädchen auf eure Zahl und zieht dann am Schloss.",
+  "kid_lock_open": "Ziehen zum Öffnen",
+  "kid_lock_wrong": "Klick… immer noch zu. Prüft eure Zahlen!",
+  "kid_lock_done": "Das Schloss ist offen!"
 }

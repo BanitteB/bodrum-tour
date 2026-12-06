@@ -325,5 +325,10 @@
   "kid_sequence_wrong": "Not the right order – try again!",
   "kid_sequence_done": "Right order!",
   "kid_sequence_left": "left",
-  "kid_sequence_right": "right"
+  "kid_sequence_right": "right",
+  "kid_label_lock": "Combination lock",
+  "kid_lock_help": "Turn the wheels to your number, then pull the lock open.",
+  "kid_lock_open": "Pull to open",
+  "kid_lock_wrong": "Click… still locked. Check your numbers!",
+  "kid_lock_done": "The lock is open!"
 }

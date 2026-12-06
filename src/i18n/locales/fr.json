@@ -325,5 +325,10 @@
   "kid_sequence_wrong": "Ce n'est pas le bon ordre – encore !",
   "kid_sequence_done": "Bon ordre !",
   "kid_sequence_left": "gauche",
-  "kid_sequence_right": "droite"
+  "kid_sequence_right": "droite",
+  "kid_label_lock": "Cadenas à code",
+  "kid_lock_help": "Tournez les molettes sur votre nombre, puis tirez sur le cadenas.",
+  "kid_lock_open": "Tirer pour ouvrir",
+  "kid_lock_wrong": "Clic… toujours fermé. Vérifiez vos nombres !",
+  "kid_lock_done": "Le cadenas est ouvert !"
 }

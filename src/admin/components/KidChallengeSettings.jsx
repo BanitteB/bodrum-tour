@@ -60,6 +60,7 @@ export const KID_TYPES = [
   { value: 'scramble', label: '🔤  Letter jumble (tap letters in order)' },
   { value: 'action', label: '🤸  Action mission (with optional timer)' },
   { value: 'sequence', label: '🔀  Put pictures in the right order' },
+  { value: 'lock', label: '🔒  Combination lock (turn the digit wheels)' },
 ]
 export const KID_TYPE_VALUES = KID_TYPES.map(k => k.value)
 
@@ -145,6 +146,14 @@ export default function KidChallengeSettings({ type, cfg, setCfg, form, set }) {
           </Field>
         )}
       </div>
+    )
+  }
+
+  if (type === 'lock') {
+    return (
+      <Field label="Lock combination (digits only)" hint="The lock gets one wheel per digit, e.g. 1232 → 4 wheels.">
+        <input inputMode="numeric" value={form.challenge_answer || ''} onChange={e => set('challenge_answer', e.target.value.replace(/[^0-9|]/g, ''))} className={inputCls} placeholder="e.g. 1232" />
+      </Field>
     )
   }
 

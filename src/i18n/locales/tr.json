@@ -325,5 +325,10 @@
   "kid_sequence_wrong": "Doğru sıra değil – tekrar dene!",
   "kid_sequence_done": "Doğru sıra!",
   "kid_sequence_left": "sol",
-  "kid_sequence_right": "sağ"
+  "kid_sequence_right": "sağ",
+  "kid_label_lock": "Şifreli kilit",
+  "kid_lock_help": "Çarkları sayınıza çevirin, sonra kilidi çekip açın.",
+  "kid_lock_open": "Açmak için çek",
+  "kid_lock_wrong": "Klik… hâlâ kilitli. Sayılarınızı kontrol edin!",
+  "kid_lock_done": "Kilit açıldı!"
 }

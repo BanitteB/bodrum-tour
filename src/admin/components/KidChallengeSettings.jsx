@@ -145,6 +145,14 @@ export default function KidChallengeSettings({ type, cfg, setCfg, form, set }) {
             <input type="number" min="1" max="25" value={cfg.shift ?? 3} onChange={e => num('shift', e.target.value)} className={inputCls} />
           </Field>
         )}
+        {isCipher && (
+          <Field label="Difficulty">
+            <select value={cfg.mode === 'live' ? 'live' : 'decode'} onChange={e => setCfg({ ...cfg, mode: e.target.value })} className={inputCls}>
+              <option value="decode">Puzzle: players need the key, read the letters off the wheel and type the word</option>
+              <option value="live">Kids: the real letters appear while turning; they tap "We cracked it!"</option>
+            </select>
+          </Field>
+        )}
       </div>
     )
   }

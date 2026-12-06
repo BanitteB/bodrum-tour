@@ -336,5 +336,12 @@
   "star_banner_title_one": "{{count}} gizli ★ sayı topla",
   "star_banner_title_other": "{{count}} gizli ★ sayı topla",
   "star_banner_text": "Her sayıyı alır almaz not et. Sonunda kilidi açmak için hepsine ihtiyacın olacak!",
-  "star_banner_stop": "Durak {{n}}"
+  "star_banner_stop": "Durak {{n}}",
+  "kid_cipher_decode_help": "Her harf alfabede kaydırıldı. Çarkı gizli anahtara ayarlayın, sonra her gizli harfi dış halkada bulun ve iç halkadaki gerçek harfi okuyun.",
+  "kid_cipher_tap_letter": "İpucu: Bir gizli harfe dokunursanız çarkta parlar.",
+  "kid_cipher_answer_placeholder": "Çözülen kelimeyi yazın",
+  "kid_cipher_check": "Kontrol et",
+  "kid_cipher_wrong": "Henüz değil. Anahtarı kontrol edip çarkı tekrar okuyun!",
+  "kid_cipher_live_done_btn": "Çözdük!",
+  "kid_cipher_live_not_yet": "Bunlar henüz gerçek kelimeler değil. Çevirmeye devam!"
 }

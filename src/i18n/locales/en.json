@@ -336,5 +336,12 @@
   "star_banner_title_one": "Collect {{count}} secret ★ number",
   "star_banner_title_other": "Collect {{count}} secret ★ numbers",
   "star_banner_text": "Write each number down when you get it. You need all of them at the end to open the lock!",
-  "star_banner_stop": "Stop {{n}}"
+  "star_banner_stop": "Stop {{n}}",
+  "kid_cipher_decode_help": "Every letter was moved along the alphabet. Set the wheel to the secret key, then find each secret letter on the outer ring and read the real letter on the inner ring.",
+  "kid_cipher_tap_letter": "Tip: tap a secret letter to highlight it on the wheel.",
+  "kid_cipher_answer_placeholder": "Type the decoded word",
+  "kid_cipher_check": "Check",
+  "kid_cipher_wrong": "Not quite. Check the key and read the wheel again!",
+  "kid_cipher_live_done_btn": "We cracked it!",
+  "kid_cipher_live_not_yet": "Those aren't real words yet. Keep turning!"
 }

@@ -58,6 +58,7 @@ function transformStop(stop, tour, lang = 'en') {
   if (stop.challenge_type === 'cipher_wheel') {
     challenge.answer = answer
     challenge.shift = Number(cfg.shift || 3)
+    challenge.mode = cfg.mode === 'live' ? 'live' : 'decode'
   }
   if (stop.challenge_type === 'counter') {
     challenge.answer = answer

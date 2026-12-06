@@ -336,5 +336,12 @@
   "star_banner_title_one": "Sammle {{count}} geheime ★-Zahl",
   "star_banner_title_other": "Sammle {{count}} geheime ★-Zahlen",
   "star_banner_text": "Schreib jede Zahl auf, sobald du sie hast. Am Schluss brauchst du alle, um das Schloss zu öffnen!",
-  "star_banner_stop": "Stopp {{n}}"
+  "star_banner_stop": "Stopp {{n}}",
+  "kid_cipher_decode_help": "Jeder Buchstabe wurde im Alphabet verschoben. Stellt das Rad auf den geheimen Schlüssel, sucht dann jeden Geheimbuchstaben auf dem äußeren Ring und lest innen den echten Buchstaben ab.",
+  "kid_cipher_tap_letter": "Tipp: Tippt auf einen Geheimbuchstaben, dann leuchtet er auf dem Rad auf.",
+  "kid_cipher_answer_placeholder": "Entschlüsseltes Wort eintippen",
+  "kid_cipher_check": "Prüfen",
+  "kid_cipher_wrong": "Noch nicht. Prüft den Schlüssel und lest das Rad nochmal ab!",
+  "kid_cipher_live_done_btn": "Geknackt!",
+  "kid_cipher_live_not_yet": "Das sind noch keine echten Wörter. Dreht weiter!"
 }

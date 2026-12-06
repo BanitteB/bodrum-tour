@@ -336,5 +336,12 @@
   "star_banner_title_one": "Collecte {{count}} nombre secret ★",
   "star_banner_title_other": "Collecte {{count}} nombres secrets ★",
   "star_banner_text": "Note chaque nombre dès que tu l'as. À la fin, il te les faut tous pour ouvrir le cadenas !",
-  "star_banner_stop": "Étape {{n}}"
+  "star_banner_stop": "Étape {{n}}",
+  "kid_cipher_decode_help": "Chaque lettre a été décalée dans l'alphabet. Réglez la roue sur la clé secrète, cherchez chaque lettre secrète sur l'anneau extérieur et lisez la vraie lettre sur l'anneau intérieur.",
+  "kid_cipher_tap_letter": "Astuce : touchez une lettre secrète pour la repérer sur la roue.",
+  "kid_cipher_answer_placeholder": "Tapez le mot décodé",
+  "kid_cipher_check": "Vérifier",
+  "kid_cipher_wrong": "Pas encore. Vérifiez la clé et relisez la roue !",
+  "kid_cipher_live_done_btn": "On a trouvé !",
+  "kid_cipher_live_not_yet": "Ce ne sont pas encore de vrais mots. Continuez à tourner !"
 }

@@ -14,7 +14,7 @@ function emojiForTags(tags = []) {
 const STOP_EMOJI = {
   photo: '📸', riddle: '🔍', code: '🔢', multiple_choice: '🎯', image_hunt: '🔎',
   tap_image: '👆', hot_cold: '🔥', compass: '🧭', puzzle: '🧩', cipher_wheel: '🔐',
-  counter: '🔢', scramble: '🔤', action: '🤸',
+  counter: '🔢', scramble: '🔤', action: '🤸', sequence: '🔀',
 }
 
 // Types whose challenge shows the stop photo itself, so the header keeps the map.
@@ -65,6 +65,11 @@ function transformStop(stop, tour, lang = 'en') {
   }
   if (stop.challenge_type === 'scramble') challenge.answer = answer
   if (stop.challenge_type === 'action') challenge.seconds = Number(cfg.seconds || 0)
+  if (stop.challenge_type === 'sequence') {
+    challenge.items = (Array.isArray(cfg.items) ? cfg.items : [])
+      .map(it => (typeof it === 'string' ? { img: it } : it))
+      .filter(it => it && it.img)
+  }
 
   return {
     id: stop.order_index,

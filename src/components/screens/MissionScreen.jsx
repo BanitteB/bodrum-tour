@@ -24,6 +24,7 @@ import CipherWheelChallenge from '../challenges/kid/CipherWheelChallenge'
 import CounterChallenge from '../challenges/kid/CounterChallenge'
 import ScrambleChallenge from '../challenges/kid/ScrambleChallenge'
 import ActionChallenge from '../challenges/kid/ActionChallenge'
+import SequenceChallenge from '../challenges/kid/SequenceChallenge'
 
 // Kid-friendly challenge types. All take the same props and call onComplete(penalty).
 const KID_CHALLENGES = {
@@ -35,6 +36,7 @@ const KID_CHALLENGES = {
   counter: CounterChallenge,
   scramble: ScrambleChallenge,
   action: ActionChallenge,
+  sequence: SequenceChallenge,
 }
 // Hot-or-cold makes players walk around the stop, so it unlocks within a wider radius.
 const WIDE_RADIUS_TYPES = { hot_cold: 150 }

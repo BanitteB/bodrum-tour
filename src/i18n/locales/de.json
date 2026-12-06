@@ -319,5 +319,11 @@
   "completion_hero_text": "Bravo, {{team}}! Ihr habt „{{tour}}“ geschafft.",
   "completion_mascot_msg": "Wow, ihr habt es bis zum Schluss geschafft! Ihr wart super Entdecker und ich bin sooo stolz auf euch. Bis zum nächsten Abenteuer!",
   "completion_certificate": "Urkunde",
-  "completion_certificate_text": "hat diese Tour erfolgreich gemeistert"
+  "completion_certificate_text": "hat diese Tour erfolgreich gemeistert",
+  "kid_label_sequence": "Bring sie in die richtige Reihenfolge",
+  "kid_sequence_help": "Tippe die Bilder in der richtigen Reihenfolge an, von links nach rechts.",
+  "kid_sequence_wrong": "Nicht die richtige Reihenfolge – nochmal!",
+  "kid_sequence_done": "Richtige Reihenfolge!",
+  "kid_sequence_left": "links",
+  "kid_sequence_right": "rechts"
 }

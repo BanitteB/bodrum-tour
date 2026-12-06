@@ -319,5 +319,11 @@
   "completion_hero_text": "Bravo {{team}}! „{{tour}}“ turunu tamamladınız.",
   "completion_mascot_msg": "Vay canına, sonuna kadar geldiniz! Harika kâşiflerdiniz ve sizinle çooook gurur duyuyorum. Bir sonraki macerada görüşmek üzere!",
   "completion_certificate": "Başarı Belgesi",
-  "completion_certificate_text": "bu turu başarıyla tamamladı"
+  "completion_certificate_text": "bu turu başarıyla tamamladı",
+  "kid_label_sequence": "Doğru sıraya koy",
+  "kid_sequence_help": "Resimlere soldan sağa doğru sırayla dokun.",
+  "kid_sequence_wrong": "Doğru sıra değil – tekrar dene!",
+  "kid_sequence_done": "Doğru sıra!",
+  "kid_sequence_left": "sol",
+  "kid_sequence_right": "sağ"
 }

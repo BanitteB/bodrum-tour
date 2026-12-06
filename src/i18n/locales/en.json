@@ -319,5 +319,11 @@
   "completion_hero_text": "Bravo, {{team}}! You completed “{{tour}}”.",
   "completion_mascot_msg": "Wow, you made it all the way to the end! You were amazing explorers and I am sooo proud of you. See you on the next adventure!",
   "completion_certificate": "Certificate",
-  "completion_certificate_text": "successfully completed the tour"
+  "completion_certificate_text": "successfully completed the tour",
+  "kid_label_sequence": "Put them in order",
+  "kid_sequence_help": "Tap the pictures in the right order, from left to right.",
+  "kid_sequence_wrong": "Not the right order – try again!",
+  "kid_sequence_done": "Right order!",
+  "kid_sequence_left": "left",
+  "kid_sequence_right": "right"
 }

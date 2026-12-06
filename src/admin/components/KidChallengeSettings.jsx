@@ -59,6 +59,7 @@ export const KID_TYPES = [
   { value: 'counter', label: '🔢  Count with + / − buttons' },
   { value: 'scramble', label: '🔤  Letter jumble (tap letters in order)' },
   { value: 'action', label: '🤸  Action mission (with optional timer)' },
+  { value: 'sequence', label: '🔀  Put pictures in the right order' },
 ]
 export const KID_TYPE_VALUES = KID_TYPES.map(k => k.value)
 
@@ -152,6 +153,31 @@ export default function KidChallengeSettings({ type, cfg, setCfg, form, set }) {
       <Field label="Correct number" hint="Several accepted numbers: separate with |  e.g. 9|10">
         <input value={form.challenge_answer || ''} onChange={e => set('challenge_answer', e.target.value)} className={inputCls} placeholder="e.g. 4" />
       </Field>
+    )
+  }
+
+  if (type === 'sequence') {
+    const lines = (cfg.items || []).map(it => (typeof it === 'string' ? it : it.img)).join('\n')
+    const urls = lines.split('\n').map(s => s.trim()).filter(Boolean)
+    return (
+      <div className="space-y-3">
+        <Note>Players see these pictures shuffled and must tap them in the correct order (left to right). 2–5 pictures work best.</Note>
+        <Field label="Picture links in the correct order (one per line)" hint="Tip: upload each picture as a stop photo once, copy its link, and paste it here.">
+          <textarea rows={4} defaultValue={lines} key={lines}
+            onBlur={e => setCfg({ ...cfg, items: e.target.value.split('\n').map(s => s.trim()).filter(Boolean).map(img => ({ img })) })}
+            className={`${inputCls} font-mono text-xs`} placeholder={'https://…/picture-1.jpg\nhttps://…/picture-2.jpg\nhttps://…/picture-3.jpg'} />
+        </Field>
+        {urls.length > 0 && (
+          <div className="flex gap-2">
+            {urls.map((u, i) => (
+              <div key={i} className="text-center">
+                <img src={u} alt="" className="w-20 h-20 object-cover rounded-lg border border-gray-700" />
+                <div className="text-gray-400 text-xs mt-1">{i + 1}</div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     )
   }
 

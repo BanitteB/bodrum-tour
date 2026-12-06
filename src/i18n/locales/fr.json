@@ -319,5 +319,11 @@
   "completion_hero_text": "Bravo, {{team}} ! Vous avez terminé « {{tour}} ».",
   "completion_mascot_msg": "Waouh, vous êtes allés jusqu’au bout ! Vous avez été des explorateurs formidables et je suis trop fier de vous. À la prochaine aventure !",
   "completion_certificate": "Diplôme",
-  "completion_certificate_text": "a réussi ce parcours"
+  "completion_certificate_text": "a réussi ce parcours",
+  "kid_label_sequence": "Remets-les dans l'ordre",
+  "kid_sequence_help": "Touche les images dans le bon ordre, de gauche à droite.",
+  "kid_sequence_wrong": "Ce n'est pas le bon ordre – encore !",
+  "kid_sequence_done": "Bon ordre !",
+  "kid_sequence_left": "gauche",
+  "kid_sequence_right": "droite"
 }

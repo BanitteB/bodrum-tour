@@ -310,5 +310,14 @@
   "kid_action_done": "Mission erfüllt!",
   "kid_album": "Sticker-Album",
   "kid_sticker_new": "Neuer Sticker!",
-  "kid_mascot_cheer": "{{name}}: Super gemacht, Schatzsucher!"
+  "kid_mascot_cheer": "{{name}}: Super gemacht, Schatzsucher!",
+  "kid_cipher_explain": "Jeder Buchstabe wurde im Alphabet ein paar Plätze verschoben. Dreht das Rad: Die weißen Buchstaben ändern sich. Wenn echte Wörter dastehen, habt ihr den Code geknackt!",
+  "kid_cipher_other_way": "Tipp: Probiert mal die andere Richtung!",
+  "kid_cipher_turn_left": "Nach links drehen",
+  "kid_cipher_turn_right": "Nach rechts drehen",
+  "completion_hero_title": "Geschafft!",
+  "completion_hero_text": "Bravo, {{team}}! Ihr habt „{{tour}}“ geschafft.",
+  "completion_mascot_msg": "Wow, ihr habt es bis zum Schluss geschafft! Ihr wart super Entdecker und ich bin sooo stolz auf euch. Bis zum nächsten Abenteuer!",
+  "completion_certificate": "Urkunde",
+  "completion_certificate_text": "hat diese Tour erfolgreich gemeistert"
 }

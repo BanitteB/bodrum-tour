@@ -310,5 +310,14 @@
   "kid_action_done": "Görev tamam!",
   "kid_album": "Çıkartma albümü",
   "kid_sticker_new": "Yeni çıkartma!",
-  "kid_mascot_cheer": "{{name}}: Harika iş, hazine avcıları!"
+  "kid_mascot_cheer": "{{name}}: Harika iş, hazine avcıları!",
+  "kid_cipher_explain": "Her harf alfabede birkaç yer kaydırıldı. Çarkı çevirin: beyaz harfler değişir. Gerçek kelimeler oluştuğunda şifreyi çözdünüz!",
+  "kid_cipher_other_way": "İpucu: Diğer yöne çevirmeyi deneyin!",
+  "kid_cipher_turn_left": "Sola çevir",
+  "kid_cipher_turn_right": "Sağa çevir",
+  "completion_hero_title": "Başardınız!",
+  "completion_hero_text": "Bravo {{team}}! „{{tour}}“ turunu tamamladınız.",
+  "completion_mascot_msg": "Vay canına, sonuna kadar geldiniz! Harika kâşiflerdiniz ve sizinle çooook gurur duyuyorum. Bir sonraki macerada görüşmek üzere!",
+  "completion_certificate": "Başarı Belgesi",
+  "completion_certificate_text": "bu turu başarıyla tamamladı"
 }

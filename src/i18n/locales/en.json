@@ -310,5 +310,14 @@
   "kid_action_done": "Mission accomplished!",
   "kid_album": "Sticker album",
   "kid_sticker_new": "New sticker!",
-  "kid_mascot_cheer": "{{name}}: Great job, treasure hunters!"
+  "kid_mascot_cheer": "{{name}}: Great job, treasure hunters!",
+  "kid_cipher_explain": "Every letter was moved a few places along the alphabet. Turn the wheel: the white letters change. When they make real words, you cracked it!",
+  "kid_cipher_other_way": "Tip: try turning the other way!",
+  "kid_cipher_turn_left": "Turn left",
+  "kid_cipher_turn_right": "Turn right",
+  "completion_hero_title": "You did it!",
+  "completion_hero_text": "Bravo, {{team}}! You completed “{{tour}}”.",
+  "completion_mascot_msg": "Wow, you made it all the way to the end! You were amazing explorers and I am sooo proud of you. See you on the next adventure!",
+  "completion_certificate": "Certificate",
+  "completion_certificate_text": "successfully completed the tour"
 }

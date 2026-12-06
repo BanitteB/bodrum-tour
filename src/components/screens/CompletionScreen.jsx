@@ -3,7 +3,36 @@ import { Trophy, Star, Clock, RotateCcw, Gift, ArrowLeft } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import StickerAlbum from '../ui/StickerAlbum'
 import RewardsModal from '../ui/RewardsModal'
+import MascotBubble from '../ui/Mascot'
 import { fetchAppConfig } from '../../lib/api'
+import { playFanfare } from '../../lib/arrivalSound'
+
+const CONFETTI_COLORS = ['#38bdf8', '#fbbf24', '#f472b6', '#34d399', '#a78bfa', '#ffffff', '#60a5fa']
+
+// A burst of falling confetti over the whole screen (pure CSS, stops by itself).
+function ConfettiRain({ pieces = 70 }) {
+  return (
+    <div className="pointer-events-none fixed inset-0 z-40 overflow-hidden" aria-hidden="true">
+      {Array.from({ length: pieces }).map((_, i) => {
+        const w = 6 + (i * 7) % 7
+        return (
+          <span key={i} className="absolute block"
+            style={{
+              left: `${(i * 37) % 100}%`,
+              top: '-24px',
+              width: w,
+              height: i % 3 === 0 ? w : w * 1.8,
+              borderRadius: i % 3 === 0 ? '50%' : '2px',
+              background: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+              animation: `confettiFall ${2.6 + (i % 5) * 0.45}s cubic-bezier(0.25, 0.6, 0.45, 1) ${(i % 12) * 0.12 + (i > 35 ? 1.2 : 0)}s 1 forwards`,
+              ['--drift']: `${((i * 53) % 120) - 60}px`,
+              ['--spin']: `${360 + (i * 97) % 720}deg`,
+            }} />
+        )
+      })}
+    </div>
+  )
+}
 
 function formatDuration(startIso, endIso) {
   if (!startIso || !endIso) return '—'
@@ -31,12 +60,16 @@ export default function CompletionScreen({ tour, tourProgress, teamName, lifetim
 
   useEffect(() => {
     fetchAppConfig('completion').then(setAppCfg).catch(() => {})
+    const timer = setTimeout(() => playFanfare(), 350)
+    return () => clearTimeout(timer)
   }, [])
 
   const cfg = appCfg?.[lang] || appCfg?.en || {}
   const duration = formatDuration(tourProgress.startTime, tourProgress.completedAt)
   const rank = getRank(tourProgress.totalScore, tour.totalPossibleScore, t)
-  const pct = Math.round((tourProgress.totalScore / tour.totalPossibleScore) * 100)
+  const pct = tour.totalPossibleScore ? Math.round((tourProgress.totalScore / tour.totalPossibleScore) * 100) : 100
+  const stars = pct >= 85 ? 3 : pct >= 55 ? 2 : 1
+  const finishedOn = new Date(tourProgress.completedAt || Date.now()).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })
 
   return (
     <div className="relative min-h-screen flex flex-col overflow-hidden screen-enter-up">
@@ -70,6 +103,8 @@ export default function CompletionScreen({ tour, tourProgress, teamName, lifetim
         />
       ))}
 
+      <ConfettiRain />
+
       {/* Back to tours button */}
       <div className="relative pt-safe px-5 pt-4">
         <button
@@ -83,39 +118,57 @@ export default function CompletionScreen({ tour, tourProgress, teamName, lifetim
       </div>
 
       {/* Content */}
-      <div className="relative flex-1 flex flex-col items-center justify-center px-6 pb-4">
-        {/* Trophy */}
-        <div className="mb-5 animate-confetti-pop">
-          <div
-            className="w-24 h-24 rounded-3xl flex items-center justify-center mx-auto shadow-2xl"
-            style={{
-              background: `linear-gradient(135deg, ${tour.gradient[0]}, ${tour.accentColor})`,
-              boxShadow: `0 8px 40px ${tour.accentColor}55`,
-            }}
-          >
-            <Trophy className="w-12 h-12 text-white" />
+      <div className="relative flex-1 flex flex-col items-center px-6 pt-2 pb-4">
+        {/* Big celebration */}
+        <div className="mb-4 animate-confetti-pop">
+          <div className="relative w-28 h-28 mx-auto">
+            <div className="absolute inset-0 rounded-full animate-ping" style={{ background: `${tour.accentColor}33`, animationDuration: '1.8s' }} />
+            <div className="relative w-28 h-28 rounded-full flex items-center justify-center shadow-2xl animate-bounce-soft"
+              style={{ background: 'linear-gradient(135deg, #fbbf24, #f59e0b)', boxShadow: '0 10px 50px rgba(251,191,36,0.5)' }}>
+              <Trophy className="w-14 h-14 text-white" strokeWidth={2.2} />
+            </div>
           </div>
         </div>
 
-        <div className="text-center mb-6 animate-slide-up">
-          <div
-            className="text-xs font-semibold tracking-[0.3em] uppercase mb-2"
-            style={{ color: rank.color }}
-          >
+        {/* Stars */}
+        <div className="flex justify-center gap-2 mb-3">
+          {[1, 2, 3].map(n => (
+            <Star key={n} className="w-10 h-10 animate-confetti-pop"
+              style={{ animationDelay: `${0.3 + n * 0.25}s`, opacity: 0, color: n <= stars ? '#fbbf24' : 'rgba(255,255,255,0.2)', fill: n <= stars ? '#fbbf24' : 'transparent' }} />
+          ))}
+        </div>
+
+        <div className="text-center mb-5 animate-slide-up">
+          <h1 className="font-display text-white text-5xl font-black leading-tight" style={{ textShadow: `0 4px 24px ${tour.accentColor}88` }}>
+            {cfg.heading_main || t('completion_hero_title')}
+          </h1>
+          <p className="text-white/80 text-base mt-2 leading-relaxed max-w-[320px] mx-auto">
+            {cfg.message || t('completion_hero_text', { team: teamName, tour: tour.title })}
+          </p>
+          <div className="text-xs font-semibold tracking-[0.3em] uppercase mt-3" style={{ color: rank.color }}>
             {rank.emoji} {rank.label}
           </div>
-          <h1 className="font-display text-white text-3xl font-black mb-1">{cfg.heading_main || t('completion_heading')}</h1>
-          <h1 className="font-display text-3xl font-black italic" style={{ color: tour.accentColor }}>
-            {cfg.heading_sub || t('completion_heading_sub')}
-          </h1>
-          {cfg.message ? (
-            <p className="text-white/60 text-sm mt-3 leading-relaxed max-w-[320px] mx-auto whitespace-pre-line">{cfg.message}</p>
-          ) : (
-            <p className="text-white/50 text-sm mt-3">
-              <span className="text-white font-semibold">{teamName}</span> {t('completion_finished')}{' '}
-              <span className="text-white font-semibold">{tour.title}</span>
-            </p>
-          )}
+        </div>
+
+        {tour.mascot && (
+          <div className="w-full mb-5 animate-slide-up" style={{ animationDelay: '0.4s' }}>
+            <MascotBubble name={tour.mascot} accentColor={tour.accentColor}>{t('completion_mascot_msg')}</MascotBubble>
+          </div>
+        )}
+
+        {/* Certificate — nice for a screenshot */}
+        <div className="w-full mb-5 rounded-2xl p-5 text-center animate-scale-in relative overflow-hidden"
+          style={{ background: '#fff8ef', boxShadow: '0 8px 30px rgba(0,0,0,0.35)', animationDelay: '0.6s' }}>
+          <div className="absolute inset-2 rounded-xl pointer-events-none" style={{ border: '2px dashed rgba(20,40,74,0.25)' }} />
+          <div className="text-[11px] font-bold tracking-[0.35em] uppercase" style={{ color: '#3a6fb5' }}>🏅 {t('completion_certificate')}</div>
+          <div className="font-display text-3xl font-black mt-2 break-words" style={{ color: '#14284a' }}>{teamName}</div>
+          <div className="text-sm mt-1" style={{ color: '#14284a', opacity: 0.65 }}>{t('completion_certificate_text')}</div>
+          <div className="font-bold text-lg mt-1" style={{ color: '#14284a' }}>{tour.title}</div>
+          <div className="flex items-center justify-center gap-4 mt-3 text-sm font-semibold" style={{ color: '#14284a' }}>
+            <span>{'⭐'.repeat(stars)}</span>
+            <span>{tourProgress.totalScore} {t('welcome_stats_points')}</span>
+            <span style={{ opacity: 0.6 }}>{finishedOn}</span>
+          </div>
         </div>
 
         {tour.missions.some(m => m.sticker) && (

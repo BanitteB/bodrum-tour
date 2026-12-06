@@ -19,15 +19,26 @@ const NOTES = [
 const DURATION = 0.95 // seconds
 const SAMPLE_RATE = 22050
 
+// Short celebratory fanfare for the end of a tour: C5 E5 G5 → long C6.
+const FANFARE_NOTES = [
+  { freq: 523.25, start: 0 },
+  { freq: 659.25, start: 0.14 },
+  { freq: 783.99, start: 0.28 },
+  { freq: 1046.5, start: 0.46 },
+]
+const FANFARE_DURATION = 1.4
+
 let audioEl = null
 let audioPrimed = false
+let fanfareEl = null
+let fanfarePrimed = false
 let ctx = null
 
 // ── Render the chime into a WAV blob URL (once) ───────────────────────────────
-function buildChimeUrl() {
-  const n = Math.floor(SAMPLE_RATE * DURATION)
+function buildChimeUrl(notes = NOTES, duration = DURATION) {
+  const n = Math.floor(SAMPLE_RATE * duration)
   const samples = new Float32Array(n)
-  for (const { freq, start } of NOTES) {
+  for (const { freq, start } of notes) {
     const s0 = Math.floor(start * SAMPLE_RATE)
     for (let i = s0; i < n; i++) {
       const t = (i - s0) / SAMPLE_RATE
@@ -64,6 +75,29 @@ function getAudioEl() {
   return audioEl
 }
 
+function getFanfareEl() {
+  if (fanfareEl) return fanfareEl
+  if (typeof window === 'undefined' || typeof Audio === 'undefined') return null
+  try {
+    fanfareEl = new Audio(buildChimeUrl(FANFARE_NOTES, FANFARE_DURATION))
+    fanfareEl.preload = 'auto'
+    fanfareEl.setAttribute('playsinline', '')
+  } catch { fanfareEl = null }
+  return fanfareEl
+}
+
+// Muted play/pause inside a user gesture so the element may play later on iOS.
+function prime(el, onOk) {
+  try {
+    el.muted = true
+    const p = el.play()
+    const done = () => { try { el.pause(); el.currentTime = 0 } catch { /* ignore */ } el.muted = false }
+    if (p && typeof p.then === 'function') {
+      p.then(() => { done(); onOk() }).catch(() => { el.muted = false })
+    } else { done(); onOk() }
+  } catch { el.muted = false }
+}
+
 function getCtx() {
   if (ctx) return ctx
   const AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext)
@@ -74,18 +108,11 @@ function getCtx() {
 
 // Call from inside a tap/click handler. Safe to call many times.
 export function unlockArrivalSound() {
-  // 1) Prime the <audio> element with a muted play/pause inside the gesture.
+  // 1) Prime the <audio> elements with a muted play/pause inside the gesture.
   const el = getAudioEl()
-  if (el && !audioPrimed) {
-    try {
-      el.muted = true
-      const p = el.play()
-      const done = () => { try { el.pause(); el.currentTime = 0 } catch { /* ignore */ } el.muted = false }
-      if (p && typeof p.then === 'function') {
-        p.then(() => { done(); audioPrimed = true }).catch(() => { el.muted = false })
-      } else { done(); audioPrimed = true }
-    } catch { el.muted = false }
-  }
+  if (el && !audioPrimed) prime(el, () => { audioPrimed = true })
+  const fe = getFanfareEl()
+  if (fe && !fanfarePrimed) prime(fe, () => { fanfarePrimed = true })
   // 2) Resume the Web Audio fallback (also covers iOS's "interrupted" state).
   const c = getCtx()
   if (c) {
@@ -109,11 +136,11 @@ if (typeof window !== 'undefined') {
   window.addEventListener('click', onGesture, true)
   document.addEventListener('visibilitychange', () => {
     // A hidden page loses its "primed" state on some browsers; prime again on next tap.
-    if (document.visibilityState === 'visible') audioPrimed = false
+    if (document.visibilityState === 'visible') { audioPrimed = false; fanfarePrimed = false }
   })
 }
 
-function playWithWebAudio() {
+function playWithWebAudio(notes = NOTES) {
   const c = getCtx()
   if (!c) return
   try {
@@ -122,7 +149,7 @@ function playWithWebAudio() {
     const master = c.createGain()
     master.gain.value = 0.35
     master.connect(c.destination)
-    for (const { freq, start } of NOTES) {
+    for (const { freq, start } of notes) {
       const t0 = now + start
       for (const [mult, level] of [[1, 1], [2, 0.25]]) {
         const osc = c.createOscillator()
@@ -156,4 +183,20 @@ export function playArrivalSound() {
     } catch { /* fall through */ }
   }
   playWithWebAudio()
+}
+
+// End-of-tour celebration: fanfare + a longer happy vibration.
+export function playFanfare() {
+  try { if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 300]) } catch { /* ignore */ }
+  const el = getFanfareEl()
+  if (el) {
+    try {
+      el.muted = false
+      el.currentTime = 0
+      const p = el.play()
+      if (p && typeof p.catch === 'function') p.catch(() => playWithWebAudio(FANFARE_NOTES))
+      return
+    } catch { /* fall through */ }
+  }
+  playWithWebAudio(FANFARE_NOTES)
 }

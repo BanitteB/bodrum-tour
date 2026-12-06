@@ -310,5 +310,14 @@
   "kid_action_done": "Mission accomplie !",
   "kid_album": "Album de stickers",
   "kid_sticker_new": "Nouveau sticker !",
-  "kid_mascot_cheer": "{{name}} : Bravo, chasseurs de trésor !"
+  "kid_mascot_cheer": "{{name}} : Bravo, chasseurs de trésor !",
+  "kid_cipher_explain": "Chaque lettre a été décalée de quelques places dans l’alphabet. Tourne la roue : les lettres blanches changent. Quand elles forment de vrais mots, tu as craqué le code !",
+  "kid_cipher_other_way": "Astuce : essaie de tourner dans l’autre sens !",
+  "kid_cipher_turn_left": "Tourner à gauche",
+  "kid_cipher_turn_right": "Tourner à droite",
+  "completion_hero_title": "Bravo, c’est gagné !",
+  "completion_hero_text": "Bravo, {{team}} ! Vous avez terminé « {{tour}} ».",
+  "completion_mascot_msg": "Waouh, vous êtes allés jusqu’au bout ! Vous avez été des explorateurs formidables et je suis trop fier de vous. À la prochaine aventure !",
+  "completion_certificate": "Diplôme",
+  "completion_certificate_text": "a réussi ce parcours"
 }

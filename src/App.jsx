@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect, useMemo } from 'react'
+import { useState, useCallback, useRef, useEffect, useLayoutEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ALL_TOURS } from './data/toursData'
 import { useLocalStorage } from './hooks/useLocalStorage'
@@ -103,6 +103,16 @@ export default function App() {
     return 'hub'
   })
   const [activeMissionId, setActiveMissionId] = useState(null)
+
+  // Every screen starts at the top. Without this the browser keeps the scroll
+  // position of the previous screen (e.g. a long tour list), so a tour or stop
+  // opened halfway down the page.
+  useLayoutEffect(() => {
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) } catch { window.scrollTo(0, 0) }
+  }, [screen, activeMissionId])
+  useEffect(() => {
+    try { if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual' } catch { /* ignore */ }
+  }, [])
   const [successData, setSuccessData] = useState(null)
 
   // Heartbeat: while a tour is open, bump last_active_at so the admin dashboard

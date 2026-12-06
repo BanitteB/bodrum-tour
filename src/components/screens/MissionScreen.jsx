@@ -17,6 +17,7 @@ import MultipleChoiceChallenge from '../challenges/MultipleChoiceChallenge'
 import ImageHuntChallenge from '../challenges/ImageHuntChallenge'
 import MapView from '../ui/MapView'
 import MascotBubble from '../ui/Mascot'
+import { splitStory, splitStar } from '../../lib/starNotes'
 import TapImageChallenge from '../challenges/kid/TapImageChallenge'
 import HotColdChallenge from '../challenges/kid/HotColdChallenge'
 import CompassChallenge from '../challenges/kid/CompassChallenge'
@@ -117,6 +118,10 @@ export default function MissionScreen({
   const [skipReason, setSkipReason] = useState('')
   const [skipNote, setSkipNote] = useState('')
   const isCompleted = missionProgress?.status === 'completed'
+  // Important notices (⚠️ paragraphs) and the "★ secret number" sentence get their own big boxes.
+  const { notice: storyNotice, rest: storyText } = splitStory(mission.story)
+  const { main: instructionMain, star: starNote } = splitStar(mission.challenge.instruction)
+  const challenge = starNote ? { ...mission.challenge, instruction: instructionMain } : mission.challenge
 
   const { position: userPos } = useGeolocation()
   const distToStop = userPos && mission.coordinates
@@ -237,6 +242,18 @@ export default function MissionScreen({
 
         {/* Story (read) + Audio guide (listen) — merged into one section */}
         <div className="px-4 py-4">
+          {storyNotice && (
+            <div className="mb-3 rounded-2xl p-4 flex gap-3 items-start"
+              style={{ background: 'linear-gradient(135deg, rgba(251,191,36,0.22), rgba(245,158,11,0.10))', border: '2px solid rgba(251,191,36,0.7)', boxShadow: '0 4px 18px rgba(251,191,36,0.15)' }}>
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl"
+                style={{ background: 'rgba(251,191,36,0.25)', color: '#fbbf24' }}>★</div>
+              <div>
+                <div className="text-amber-300 text-xs font-black tracking-widest uppercase mb-1">{t('star_notice_title')}</div>
+                <p className="text-white text-base font-semibold leading-snug whitespace-pre-line">{storyNotice}</p>
+              </div>
+            </div>
+          )}
+
           <button
             onClick={() => setStoryExpanded(v => !v)}
             className="w-full flex items-center gap-3 py-3 px-4 rounded-xl text-left active:scale-[0.99] transition-transform"
@@ -271,13 +288,13 @@ export default function MissionScreen({
                 <AudioGuide audioUrl={mission.audioUrl} accentColor={mission.accentColor} />
               )}
               {mission.mascot ? (
-                <MascotBubble name={mission.mascot} accentColor={mission.accentColor}>{mission.story}</MascotBubble>
+                <MascotBubble name={mission.mascot} accentColor={mission.accentColor}>{storyText}</MascotBubble>
               ) : (
                 <div
                   className="px-4 py-4 rounded-xl text-white/70 text-sm leading-relaxed whitespace-pre-line"
                   style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}
                 >
-                  {mission.story}
+                  {storyText}
                 </div>
               )}
             </div>
@@ -289,6 +306,15 @@ export default function MissionScreen({
           <div className="text-white/30 text-xs font-semibold tracking-widest uppercase mb-3">
             {t('mission_challenge_label')}
           </div>
+
+          {starNote && (
+            <div className="mb-3 rounded-2xl p-4 flex gap-3 items-center"
+              style={{ background: 'linear-gradient(135deg, rgba(251,191,36,0.22), rgba(245,158,11,0.10))', border: '2px solid rgba(251,191,36,0.7)' }}>
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl"
+                style={{ background: 'rgba(251,191,36,0.25)', color: '#fbbf24' }}>★</div>
+              <p className="text-white text-base font-bold leading-snug">{starNote}</p>
+            </div>
+          )}
 
           {!isCompleted && !canComplete && (
             <div
@@ -308,7 +334,7 @@ export default function MissionScreen({
 
           {(isCompleted || canComplete) && mission.challenge.type === 'photo' && (
             <PhotoChallenge
-              challenge={mission.challenge}
+              challenge={challenge}
               isCompleted={isCompleted}
               completedThumb={missionProgress?.photoThumb}
               accentColor={mission.accentColor}
@@ -319,7 +345,7 @@ export default function MissionScreen({
 
           {(isCompleted || canComplete) && mission.challenge.type === 'riddle' && (
             <RiddleChallenge
-              challenge={mission.challenge}
+              challenge={challenge}
               isCompleted={isCompleted}
               accentColor={mission.accentColor}
               gradient={mission.gradient}
@@ -329,7 +355,7 @@ export default function MissionScreen({
 
           {(isCompleted || canComplete) && mission.challenge.type === 'code' && (
             <CodeChallenge
-              challenge={mission.challenge}
+              challenge={challenge}
               isCompleted={isCompleted}
               accentColor={mission.accentColor}
               gradient={mission.gradient}
@@ -339,7 +365,7 @@ export default function MissionScreen({
 
           {(isCompleted || canComplete) && mission.challenge.type === 'multiple_choice' && (
             <MultipleChoiceChallenge
-              challenge={mission.challenge}
+              challenge={challenge}
               isCompleted={isCompleted}
               accentColor={mission.accentColor}
               gradient={mission.gradient}
@@ -349,7 +375,7 @@ export default function MissionScreen({
 
           {(isCompleted || canComplete) && mission.challenge.type === 'image_hunt' && (
             <ImageHuntChallenge
-              challenge={mission.challenge}
+              challenge={challenge}
               isCompleted={isCompleted}
               accentColor={mission.accentColor}
               gradient={mission.gradient}
@@ -362,7 +388,7 @@ export default function MissionScreen({
             return (
               <Kid
                 key={mission.id}
-                challenge={mission.challenge}
+                challenge={challenge}
                 isCompleted={isCompleted}
                 accentColor={mission.accentColor}
                 gradient={mission.gradient}

@@ -331,5 +331,10 @@
   "kid_lock_open": "Açmak için çek",
   "kid_lock_wrong": "Klik… hâlâ kilitli. Sayılarınızı kontrol edin!",
   "kid_lock_done": "Kilit açıldı!",
-  "gps_poor_accuracy": "GPS şu anda hassas değil (± {{meters}} m). Duvarlardan uzak, açık bir yere geçin ve birkaç saniye bekleyin."
+  "gps_poor_accuracy": "GPS şu anda hassas değil (± {{meters}} m). Duvarlardan uzak, açık bir yere geçin ve birkaç saniye bekleyin.",
+  "star_notice_title": "Önemli",
+  "star_banner_title_one": "{{count}} gizli ★ sayı topla",
+  "star_banner_title_other": "{{count}} gizli ★ sayı topla",
+  "star_banner_text": "Her sayıyı alır almaz not et. Sonunda kilidi açmak için hepsine ihtiyacın olacak!",
+  "star_banner_stop": "Durak {{n}}"
 }

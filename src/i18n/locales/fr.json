@@ -331,5 +331,10 @@
   "kid_lock_open": "Tirer pour ouvrir",
   "kid_lock_wrong": "Clic… toujours fermé. Vérifiez vos nombres !",
   "kid_lock_done": "Le cadenas est ouvert !",
-  "gps_poor_accuracy": "Le GPS est imprécis en ce moment (± {{meters}} m). Place-toi dans un endroit dégagé, loin des murs, et attends quelques secondes."
+  "gps_poor_accuracy": "Le GPS est imprécis en ce moment (± {{meters}} m). Place-toi dans un endroit dégagé, loin des murs, et attends quelques secondes.",
+  "star_notice_title": "Important",
+  "star_banner_title_one": "Collecte {{count}} nombre secret ★",
+  "star_banner_title_other": "Collecte {{count}} nombres secrets ★",
+  "star_banner_text": "Note chaque nombre dès que tu l'as. À la fin, il te les faut tous pour ouvrir le cadenas !",
+  "star_banner_stop": "Étape {{n}}"
 }

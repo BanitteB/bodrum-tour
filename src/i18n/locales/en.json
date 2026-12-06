@@ -331,5 +331,10 @@
   "kid_lock_open": "Pull to open",
   "kid_lock_wrong": "Click… still locked. Check your numbers!",
   "kid_lock_done": "The lock is open!",
-  "gps_poor_accuracy": "GPS is imprecise right now (± {{meters}} m). Step into an open spot away from walls and wait a few seconds."
+  "gps_poor_accuracy": "GPS is imprecise right now (± {{meters}} m). Step into an open spot away from walls and wait a few seconds.",
+  "star_notice_title": "Important",
+  "star_banner_title_one": "Collect {{count}} secret ★ number",
+  "star_banner_title_other": "Collect {{count}} secret ★ numbers",
+  "star_banner_text": "Write each number down when you get it. You need all of them at the end to open the lock!",
+  "star_banner_stop": "Stop {{n}}"
 }

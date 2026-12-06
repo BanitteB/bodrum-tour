@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import StickerAlbum from '../ui/StickerAlbum'
+import { isStarStop } from '../../lib/starNotes'
 import {
   Star, Lock, CheckCircle2, ChevronRight, ChevronDown, ChevronUp, RotateCcw,
   Trophy, ArrowLeft, MapPin, Navigation2, Maximize2, X, SkipForward, HelpCircle,
@@ -452,6 +453,35 @@ export default function MissionHubScreen({ tour, tourProgress, teamName, onOpenM
           </button>
         </div>
       )}
+
+      {/* ── Secret ★ numbers to collect (always visible during the tour) ──── */}
+      {(() => {
+        const starStops = missions.map((m, i) => ({ m, n: i + 1 })).filter(x => isStarStop(x.m))
+        if (!starStops.length || doneStops.length === missions.length) return null
+        return (
+          <div className="flex-shrink-0 mx-4 mt-3 rounded-2xl px-4 py-3"
+            style={{ background: 'linear-gradient(135deg, rgba(251,191,36,0.20), rgba(245,158,11,0.08))', border: '2px solid rgba(251,191,36,0.6)' }}>
+            <div className="flex items-center gap-2">
+              <span className="text-xl leading-none" style={{ color: '#fbbf24' }}>★</span>
+              <span className="text-white font-bold text-[15px]">{t('star_banner_title', { count: starStops.length })}</span>
+            </div>
+            <p className="text-amber-100/90 text-sm mt-1 leading-snug">{t('star_banner_text')}</p>
+            <div className="flex flex-wrap gap-2 mt-2">
+              {starStops.map(({ m, n }) => {
+                const done = tourProgress.missions[m.id]?.status === 'completed'
+                return (
+                  <span key={m.id} className="px-2.5 py-1 rounded-lg text-xs font-bold"
+                    style={done
+                      ? { background: 'rgba(34,197,94,0.2)', color: '#4ade80', border: '1px solid rgba(34,197,94,0.4)' }
+                      : { background: 'rgba(255,255,255,0.06)', color: '#fcd34d', border: '1px dashed rgba(251,191,36,0.5)' }}>
+                    {done ? '✓ ' : '★ '}{t('star_banner_stop', { n })}
+                  </span>
+                )
+              })}
+            </div>
+          </div>
+        )
+      })()}
 
       {/* ── Sticker album (kid tours) ──── */}
       {missions.some(m => m.sticker) && (

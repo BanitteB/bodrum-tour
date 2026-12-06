@@ -330,5 +330,6 @@
   "kid_lock_help": "Turn the wheels to your number, then pull the lock open.",
   "kid_lock_open": "Pull to open",
   "kid_lock_wrong": "Click… still locked. Check your numbers!",
-  "kid_lock_done": "The lock is open!"
+  "kid_lock_done": "The lock is open!",
+  "gps_poor_accuracy": "GPS is imprecise right now (± {{meters}} m). Step into an open spot away from walls and wait a few seconds."
 }

@@ -330,5 +330,6 @@
   "kid_lock_help": "Dreht die Rädchen auf eure Zahl und zieht dann am Schloss.",
   "kid_lock_open": "Ziehen zum Öffnen",
   "kid_lock_wrong": "Klick… immer noch zu. Prüft eure Zahlen!",
-  "kid_lock_done": "Das Schloss ist offen!"
+  "kid_lock_done": "Das Schloss ist offen!",
+  "gps_poor_accuracy": "GPS ist gerade ungenau (± {{meters}} m). Geh ein paar Schritte an eine offene Stelle, weg von Mauern, und warte kurz."
 }

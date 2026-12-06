@@ -87,24 +87,47 @@ function mapIsAlive(map) {
   }
 }
 
-// Fits bounds once on mount, stops any animation on unmount to prevent
-// Leaflet's _leaflet_pos crash when the container is removed mid-animation.
-function MapController({ fitPositions }) {
+// Frames the map. Overview maps fit once on mount. Single-stop maps (`follow`) keep
+// framing the stop and the player as the player walks, zooming in close (up to
+// street level) so the 10 m arrival ring and the blue dot are clearly visible.
+// A manual pan/zoom pauses the auto-framing for 15 s. Stops any animation on
+// unmount to prevent Leaflet's _leaflet_pos crash when the container is removed.
+function MapController({ fitPositions, follow = false }) {
   const map = useMap()
   const fitted = useRef(false)
+  const lastBounds = useRef(null)
+  const touchedAt = useRef(0)
+
+  useEffect(() => {
+    if (!follow || !mapIsAlive(map)) return
+    const el = map.getContainer()
+    const mark = () => { touchedAt.current = Date.now() }
+    el.addEventListener('pointerdown', mark)
+    el.addEventListener('wheel', mark, { passive: true })
+    return () => { el.removeEventListener('pointerdown', mark); el.removeEventListener('wheel', mark) }
+  }, [map, follow])
+
+  const key = fitPositions.map(p => `${p[0].toFixed(5)},${p[1].toFixed(5)}`).join('|')
 
   useEffect(() => {
     if (!mapIsAlive(map)) return
 
     try {
       map.invalidateSize()
-      if (!fitted.current && fitPositions.length > 0) {
-        fitted.current = true
-        if (fitPositions.length === 1) {
-          map.setView(fitPositions[0], 15, { animate: false })
-        } else {
-          map.fitBounds(L.latLngBounds(fitPositions), { padding: [28, 28], maxZoom: 16, animate: false })
+      if (!follow) {
+        if (!fitted.current && fitPositions.length > 0) {
+          fitted.current = true
+          if (fitPositions.length === 1) map.setView(fitPositions[0], 15, { animate: false })
+          else map.fitBounds(L.latLngBounds(fitPositions), { padding: [28, 28], maxZoom: 16, animate: false })
         }
+      } else if (fitPositions.length > 0) {
+        if (lastBounds.current && Date.now() - touchedAt.current < 15000) return
+        const bounds = L.latLngBounds(fitPositions)
+        // Ignore GPS jitter below ~5 m so the map doesn't twitch.
+        if (lastBounds.current && lastBounds.current.equals(bounds, 0.00005)) return
+        lastBounds.current = bounds
+        if (fitPositions.length === 1) map.setView(fitPositions[0], 17, { animate: false })
+        else map.fitBounds(bounds, { padding: [44, 44], maxZoom: 19, animate: false })
       }
     } catch (err) {
       console.warn('[MapView] map setup failed, using fallback view', err)
@@ -112,13 +135,11 @@ function MapController({ fitPositions }) {
         if (mapIsAlive(map) && fitPositions.length > 0) map.setView(fitPositions[0], 14, { animate: false })
       } catch (_) {}
     }
+  }, [map, key, follow]) // eslint-disable-line react-hooks/exhaustive-deps
 
-    return () => {
-      try {
-        if (mapIsAlive(map)) map.stop()
-      } catch (_) {}
-    }
-  }, [map]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => {
+    try { if (mapIsAlive(map)) map.stop() } catch (_) {}
+  }, [map])
 
   return null
 }
@@ -242,7 +263,7 @@ export default function MapView({
             maxZoom={19}
             className={theme === 'light' ? 'map-tiles-light' : 'map-tiles-dark'}
           />
-          <MapController fitPositions={fitPositions} />
+          <MapController fitPositions={fitPositions} follow={singleMode} />
 
           {/* Arrival geofence ring — green once the player is inside */}
           {geoLatLng && (
@@ -250,8 +271,8 @@ export default function MapView({
               center={geoLatLng}
               radius={geofenceRadius}
               pathOptions={geofenceActive
-                ? { color: '#22c55e', weight: 2, opacity: 0.9, fillColor: '#22c55e', fillOpacity: 0.2 }
-                : { color: accentColor, weight: 1.5, opacity: 0.55, fillColor: accentColor, fillOpacity: 0.08, dashArray: '6 6' }}
+                ? { color: '#22c55e', weight: 3, opacity: 0.95, fillColor: '#22c55e', fillOpacity: 0.25 }
+                : { color: accentColor, weight: 2.5, opacity: 0.85, fillColor: accentColor, fillOpacity: 0.12, dashArray: '6 5' }}
             />
           )}
 
@@ -280,7 +301,7 @@ export default function MapView({
           })}
 
           {/* Live GPS dot + heading cone (compass when available, else toward target) */}
-          {userLatLng && <Marker position={userLatLng} icon={makeUserIcon(effectiveHeading)} />}
+          {userLatLng && <Marker position={userLatLng} icon={makeUserIcon(effectiveHeading)} zIndexOffset={1000} />}
         </MapContainer>
 
         {/* Recenter on my location */}

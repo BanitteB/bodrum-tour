@@ -1,12 +1,13 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowLeft, MapPin, BookOpen, ChevronDown, ChevronUp, Maximize2, X, SkipForward, Volume2, Play, Pause } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useGeolocation } from '../../hooks/useGeolocation'
 import { getDistanceMeters } from '../../lib/geo'
+import { GPS_RADIUS, POOR_ACCURACY, wasReached, markReached } from '../../lib/gpsGate'
 
 const SKIP_RADIUS = 300      // metres — skip button visible when within this range
-const COMPLETE_RADIUS = 10   // metres — challenge locked when farther than this
+const COMPLETE_RADIUS = GPS_RADIUS // metres — challenge opens within this distance
 
 const SKIP_REASON_IDS = ['construction', 'accessibility', 'closed', 'notfound', 'other']
 import PhotoChallenge from '../challenges/PhotoChallenge'
@@ -97,6 +98,7 @@ export default function MissionScreen({
   missionIndex,
   totalMissions,
   bypassGps = false,
+  tourId = '',
   onComplete,
   onSkip,
   onBack,
@@ -124,7 +126,16 @@ export default function MissionScreen({
   const canSkip = bypassGps || distToStop === null || distToStop <= SKIP_RADIUS
   // Allow completing only when GPS unavailable, no coords, within COMPLETE_RADIUS, or test mode on
   const completeRadius = WIDE_RADIUS_TYPES[mission.challenge.type] ?? COMPLETE_RADIUS
-  const canComplete = bypassGps || distToStop === null || distToStop <= completeRadius
+  const inRange = distToStop !== null && distToStop <= completeRadius
+  // Once the player has reached this stop it stays open while they solve it,
+  // even if GPS drifts away a few metres (otherwise the challenge – and anything
+  // typed into it – would vanish mid-answer).
+  const [reached, setReached] = useState(() => wasReached(tourId, mission.id))
+  useEffect(() => {
+    if (inRange && !reached) { setReached(true); markReached(tourId, mission.id) }
+  }, [inRange, reached, tourId, mission.id])
+  const canComplete = bypassGps || distToStop === null || inRange || reached
+  const poorAccuracy = userPos?.accuracy > POOR_ACCURACY
 
   function handleConfirmSkip() {
     onSkip(mission.id, skipReason, skipNote)
@@ -209,6 +220,9 @@ export default function MissionScreen({
                 singleMode={true}
                 userPosition={userPos}
                 extraFitPoints={userPos ? [[userPos.lat, userPos.lng]] : null}
+                geofenceStop={mission.coordinates}
+                geofenceRadius={completeRadius}
+                geofenceActive={canComplete && !bypassGps}
               />
               <button
                 onClick={() => setShowFullMap(true)}
@@ -286,6 +300,9 @@ export default function MissionScreen({
               <p className="text-white/35 text-xs">
                 {distToStop != null ? `${Math.round(distToStop)} ${t('mission_location_away')}` : t('mission_location_gps')}
               </p>
+              {poorAccuracy && (
+                <p className="text-amber-200 text-xs leading-snug">{t('gps_poor_accuracy', { meters: Math.round(userPos.accuracy) })}</p>
+              )}
             </div>
           )}
 
@@ -462,6 +479,9 @@ export default function MissionScreen({
               singleMode={true}
               userPosition={userPos}
               extraFitPoints={userPos ? [[userPos.lat, userPos.lng]] : null}
+              geofenceStop={mission.coordinates}
+              geofenceRadius={completeRadius}
+              geofenceActive={canComplete && !bypassGps}
             />
             <button
               onClick={() => setShowFullMap(false)}

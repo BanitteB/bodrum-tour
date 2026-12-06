@@ -330,5 +330,6 @@
   "kid_lock_help": "Tournez les molettes sur votre nombre, puis tirez sur le cadenas.",
   "kid_lock_open": "Tirer pour ouvrir",
   "kid_lock_wrong": "Clic… toujours fermé. Vérifiez vos nombres !",
-  "kid_lock_done": "Le cadenas est ouvert !"
+  "kid_lock_done": "Le cadenas est ouvert !",
+  "gps_poor_accuracy": "Le GPS est imprécis en ce moment (± {{meters}} m). Place-toi dans un endroit dégagé, loin des murs, et attends quelques secondes."
 }

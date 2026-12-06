@@ -12,9 +12,10 @@ import { useGeolocation, retryGeolocation } from '../../hooks/useGeolocation'
 import { getDistanceMeters, formatDistance } from '../../lib/geo'
 import { fetchAppConfig } from '../../lib/api'
 import { playArrivalSound } from '../../lib/arrivalSound'
+import { GPS_RADIUS as GATE_RADIUS, LEAVE_MARGIN, POOR_ACCURACY, markReached } from '../../lib/gpsGate'
 
-const GPS_RADIUS = 10    // metres — "you're here" arrival radius (badge + toast)
-const REACH_RADIUS = 10  // metres — close enough to open & do a stop; matches MissionScreen's COMPLETE_RADIUS.
+const GPS_RADIUS = GATE_RADIUS   // metres — "you're here" arrival radius (badge, ring, chime)
+const REACH_RADIUS = GATE_RADIUS // metres — close enough to open a stop; same rule as MissionScreen
                          // GPS in town can drift 50–150 m, so gating opening at 50 m left players unable to
                          // start a stop they were standing at.
 
@@ -287,7 +288,7 @@ export default function MissionHubScreen({ tour, tourProgress, teamName, onOpenM
     if (targetDist == null) { setArrivedTarget(false); return }
     setArrivedTarget(prev => {
       if (!prev && targetDist <= GPS_RADIUS) return true
-      if (prev && targetDist > GPS_RADIUS + 15) return false
+      if (prev && targetDist > GPS_RADIUS + LEAVE_MARGIN) return false
       return prev
     })
   }, [targetDist])
@@ -305,6 +306,9 @@ export default function MissionHubScreen({ tour, tourProgress, teamName, onOpenM
     try { sessionStorage.setItem(key, JSON.stringify([...chimed, targetId])) } catch { /* ignore */ }
     playArrivalSound()
   }, [arrivedTarget, targetId, tour.id])
+
+  // Arriving makes any old "walk closer" hint obsolete.
+  useEffect(() => { if (arrivedTarget) setBlockedHint(null) }, [arrivedTarget])
 
   // Auto-dismiss the "why you can't start this yet" hint after 4 s
   useEffect(() => {
@@ -331,14 +335,18 @@ export default function MissionHubScreen({ tour, tourProgress, teamName, onOpenM
     // Distance gate (both tour types): same 10m reach radius as the challenge,
     // so GPS drift won't block you when you're actually there.
     // Skipped entirely when the tour has "Bypass GPS" switched on (testing).
+    // If the hub already shows "you're here" (green button) for this stop, opening it
+    // must work too: the green state keeps a small margin against GPS jitter.
     if (!tour.bypassGps && gpsActive && mission.coordinates) {
       const dist = distances[missionId] ?? Infinity
-      if (dist > REACH_RADIUS) {
+      const shownAsHere = missionId === targetId && arrivedTarget
+      if (dist > REACH_RADIUS && !shownAsHere) {
         setBlockedHint({ id: missionId, message: t('hub_toast_warn', { distance: formatDistance(dist) }) })
         return
       }
     }
     setBlockedHint(null)
+    markReached(tour.id, missionId)
     onOpenMission(missionId)
   }
 
@@ -556,6 +564,7 @@ export default function MissionHubScreen({ tour, tourProgress, teamName, onOpenM
               userPosition={userPos}
               extraFitPoints={userPos ? [[userPos.lat, userPos.lng]] : null}
               geofenceStop={currentStop.coordinates || null}
+              geofenceRadius={GPS_RADIUS}
               geofenceActive={arrivedTarget}
             />
             <button
@@ -582,6 +591,12 @@ export default function MissionHubScreen({ tour, tourProgress, teamName, onOpenM
                 : t('hub_start_stop', { n: missions.findIndex(m => m.id === currentStop.id) + 1 })}
               <ChevronRight className="w-6 h-6" />
             </button>
+            {!arrivedTarget && !tour.bypassGps && userPos?.accuracy > POOR_ACCURACY && (
+              <div className="mt-2 px-3 py-2 rounded-lg text-xs text-amber-200 leading-snug text-center"
+                style={{ background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.3)' }}>
+                {t('gps_poor_accuracy', { meters: Math.round(userPos.accuracy) })}
+              </div>
+            )}
             {!arrivedTarget && (
               <div className="flex items-center justify-center gap-2 mt-2">
                 {gpsActive ? (
@@ -677,6 +692,7 @@ export default function MissionHubScreen({ tour, tourProgress, teamName, onOpenM
               accentColor={tour.accentColor}
               userPosition={userPos}
               geofenceStop={targetMission?.coordinates || null}
+              geofenceRadius={GPS_RADIUS}
               geofenceActive={arrivedTarget}
             />
             <button

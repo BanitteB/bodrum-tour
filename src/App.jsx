@@ -391,6 +391,7 @@ export default function App() {
             missionIndex={activeTour.missions.findIndex(m => m.id === activeMissionId)}
             totalMissions={activeTour.missions.length}
             bypassGps={activeTour.bypassGps || false}
+            tourId={activeTour.id}
             onComplete={handleMissionComplete}
             onSkip={handleSkipMission}
             onBack={handleBackToHub}

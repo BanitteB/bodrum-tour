@@ -330,5 +330,6 @@
   "kid_lock_help": "Çarkları sayınıza çevirin, sonra kilidi çekip açın.",
   "kid_lock_open": "Açmak için çek",
   "kid_lock_wrong": "Klik… hâlâ kilitli. Sayılarınızı kontrol edin!",
-  "kid_lock_done": "Kilit açıldı!"
+  "kid_lock_done": "Kilit açıldı!",
+  "gps_poor_accuracy": "GPS şu anda hassas değil (± {{meters}} m). Duvarlardan uzak, açık bir yere geçin ve birkaç saniye bekleyin."
 }

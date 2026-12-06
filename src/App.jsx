@@ -417,7 +417,7 @@ export default function App() {
             nextMission={successData.nextMission}
             isFinal={successData.isFinal}
             score={successData.score}
-            totalScore={totalScore + successData.score}
+            totalScore={totalScore}
             onDismiss={handleSuccessDismiss}
           />
         )}

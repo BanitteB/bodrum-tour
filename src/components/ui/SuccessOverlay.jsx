@@ -98,7 +98,7 @@ export default function SuccessOverlay({ mission, nextMission, isFinal = false, 
 
           {/* Total score */}
           <div className="text-center text-white/40 text-sm mb-6">
-            {t('success_total_score')}: <span className="text-white font-bold">{totalScore}</span> pts
+            {t('success_total_score')} <span className="text-white font-bold">{totalScore}</span> pts
           </div>
 
           {/* Bottom panel: tour finished, next-stop preview, or "pick your next stop" */}
